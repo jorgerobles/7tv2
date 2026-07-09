@@ -1,4 +1,8 @@
-.pulp.card { color: #58595b !important; }
+.pulp {
+  --pulp-text: #58595b;
+  --pulp-accent: #c07c31;
+}
+.pulp.card { color: var(--pulp-text, #58595b) !important; }
 .pulp.card strong { color: #58595b !important; }
 
 .pulp.card.vehicle,

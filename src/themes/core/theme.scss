@@ -7,7 +7,17 @@
   background-size: contain;
 }
 
-.core.card { color: black; }
+.core {
+  --core-text: black;
+  --core-accent: #862419;
+  --core-fight: #c67229;
+  --core-shoot: #bf452d;
+  --core-defence: #862419;
+  --core-mind: #78a2b2;
+  --core-body: #7f8d73;
+  --core-spirit: #c1912d;
+}
+.core.card { color: var(--core-text, black); }
 
 .core.card .title { margin-left: 2%; }
 .core.card .title .star:before { content: "\2605"; font-style: normal; }

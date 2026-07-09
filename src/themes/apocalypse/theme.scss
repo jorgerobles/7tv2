@@ -1,4 +1,8 @@
-.apocalypse.card { color: #58595b !important; }
+.apocalypse {
+  --apocalypse-text: #58595b;
+  --apocalypse-accent: #cd9524;
+}
+.apocalypse.card { color: var(--apocalypse-text, #58595b) !important; }
 .apocalypse.card strong { color: #58595b !important; }
 
 .apocalypse.card.vehicle,

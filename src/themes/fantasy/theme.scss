@@ -1,4 +1,8 @@
-.fantasy.card { color: #58595b !important; }
+.fantasy {
+  --fantasy-text: #58595b;
+  --fantasy-accent: #318bbf;
+}
+.fantasy.card { color: var(--fantasy-text, #58595b) !important; }
 .fantasy.card strong { color: #58595b !important; }
 
 .fantasy.card.vehicle,

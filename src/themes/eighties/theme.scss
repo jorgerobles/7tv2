@@ -1,4 +1,8 @@
-.eighties.card { color: #000 !important; }
+.eighties {
+  --eighties-text: #000;
+  --eighties-accent: #000000;
+}
+.eighties.card { color: var(--eighties-text, #000) !important; }
 .eighties.card strong { color: #000 !important; }
 
 .eighties.card.vehicle,
