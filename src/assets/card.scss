@@ -1,8 +1,5 @@
-@import "card-theme-core";
-@import "card-theme-apocalypse";
-@import "card-theme-pulp";
-@import "card-theme-fantasy";
-@import "card-theme-eighties";
+// Themes now live in src/themes/{id}/theme.scss
+// They're loaded as side-effect imports from each theme's index.js
 
 .cellophan {
   all: initial;
