@@ -101,14 +101,6 @@ const characterSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder.addCase(INIT, () => {});
-    // Legacy action type strings (used by existing JS components)
-    builder.addCase('CHARACTER_NEW', handleCharacterNew as CaseReducer);
-    builder.addCase('CHARACTER_LOAD', handleCharacterLoad as CaseReducer);
-    builder.addCase('CHARACTER_REMOVE', handleCharacterRemove as CaseReducer);
-    builder.addCase('CHARACTER_SELECT', handleCharacterSelect as CaseReducer);
-    builder.addCase('CHARACTER_UPDATE', handleCharacterUpdate as CaseReducer);
-    builder.addCase('CHARACTER_APPEND_TRAIT', handleCharacterAppendTrait as CaseReducer);
-    builder.addCase('CAST_CLEAR', handleCastClear as CaseReducer);
   },
 });
 

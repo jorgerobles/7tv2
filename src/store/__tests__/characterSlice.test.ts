@@ -125,62 +125,48 @@ describe('characterSlice', () => {
     expect(state.cast).toHaveLength(0);
   });
 
-  // --- Legacy action type strings (used by existing JS components) ---
-
-  describe('legacy action type strings', () => {
-    it('CHARACTER_NEW creates a character and sets currentCharacter', () => {
-      const state = characterReducer(initialState, { type: 'CHARACTER_NEW' });
+  describe('action creators', () => {
+    it('characterNew creates a character and sets currentCharacter', () => {
+      const state = characterReducer(initialState, characterNew());
       expect(state.cast).toHaveLength(1);
       expect(state.currentCharacter).toBe(state.cast[0].id);
     });
 
-    it('CHARACTER_NEW with payload applies overrides', () => {
-      const state = characterReducer(initialState, {
-        type: 'CHARACTER_NEW',
-        payload: { __card: 'vehicle', name: 'Truck' },
-      });
+    it('characterNew with payload applies overrides', () => {
+      const state = characterReducer(initialState, characterNew({ __card: 'vehicle', name: 'Truck' }));
       expect(state.cast).toHaveLength(1);
       expect(state.cast[0].name).toBe('Truck');
     });
 
-    it('CHARACTER_LOAD imports a character without selecting it', () => {
-      const state = characterReducer(initialState, {
-        type: 'CHARACTER_LOAD',
-        payload: baseCharacter,
-      });
+    it('characterLoad imports a character without selecting it', () => {
+      const state = characterReducer(initialState, characterLoad(baseCharacter));
       expect(state.cast).toHaveLength(1);
       expect(state.cast[0].name).toBe('Test Hero');
       expect(state.currentCharacter).toBeNull();
     });
 
-    it('CHARACTER_SELECT sets currentCharacter', () => {
-      const state = characterReducer(initialState, {
-        type: 'CHARACTER_SELECT',
-        payload: { id: 'abc-123' },
-      });
+    it('characterSelect sets currentCharacter', () => {
+      const state = characterReducer(initialState, characterSelect({ id: 'abc-123' }));
       expect(state.currentCharacter).toBe('abc-123');
     });
 
-    it('CHARACTER_REMOVE deletes a character', () => {
-      const withChar = characterReducer(initialState, { type: 'CHARACTER_LOAD', payload: baseCharacter });
+    it('characterRemove deletes a character', () => {
+      const withChar = characterReducer(initialState, characterLoad(baseCharacter));
       const charId = withChar.cast[0].id;
-      const state = characterReducer(withChar, { type: 'CHARACTER_REMOVE', payload: { id: charId } });
+      const state = characterReducer(withChar, characterRemove({ id: charId }));
       expect(state.cast).toHaveLength(0);
     });
 
-    it('CHARACTER_UPDATE modifies a character', () => {
-      const withChar = characterReducer(initialState, { type: 'CHARACTER_LOAD', payload: baseCharacter });
+    it('characterUpdate modifies a character', () => {
+      const withChar = characterReducer(initialState, characterLoad(baseCharacter));
       const charId = withChar.cast[0].id;
-      const state = characterReducer(withChar, {
-        type: 'CHARACTER_UPDATE',
-        payload: { ...baseCharacter, id: charId, name: 'Updated via legacy' },
-      });
-      expect(state.cast[0].name).toBe('Updated via legacy');
+      const state = characterReducer(withChar, characterUpdate({ ...baseCharacter, id: charId, name: 'Updated via action creator' }));
+      expect(state.cast[0].name).toBe('Updated via action creator');
     });
 
-    it('CAST_CLEAR removes all characters', () => {
-      const withChar = characterReducer(initialState, { type: 'CHARACTER_LOAD', payload: baseCharacter });
-      const state = characterReducer(withChar, { type: 'CAST_CLEAR' });
+    it('castClear removes all characters', () => {
+      const withChar = characterReducer(initialState, characterLoad(baseCharacter));
+      const state = characterReducer(withChar, castClear());
       expect(state.cast).toHaveLength(0);
     });
   });
