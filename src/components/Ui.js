@@ -5,7 +5,7 @@ import Queue from 'promise-queue';
 import ReactDOM from 'react-dom';
 import { marked } from 'marked';
 import { loadYamlFile, saveYamlFile } from '../lib/yaml';
-import { SplitButton, MenuItem, Button, ButtonToolbar, Glyphicon, DropdownButton, Collapse, Accordion} from 'react-bootstrap';
+import { SplitButton, Button, ButtonToolbar, Dropdown, DropdownButton, Collapse} from 'react-bootstrap';
 import { sendAsFile, sendAsImage, getAsImage } from '../lib/helpers'
 import slug from 'slug';
 import jsPDF from 'jspdf';
@@ -241,22 +241,22 @@ export class Toolbar extends React.Component {
                 <h5 className="din" style={{textAlign:"center", marginTop:0}}> casting agency</h5>
                <div style={{margin:5}}>
 
-               <DropdownButton bsStyle="primary" bsSize="small" title="New"  id="new_model" >
-                <MenuItem eventKey="1" onClick={e=>this.props.dispatch({ type: 'CHARACTER_NEW' })}>Character</MenuItem>
-                <MenuItem eventKey="2" onClick={e=>this.props.dispatch({ type: 'CHARACTER_NEW', payload:{ __card:'vehicle'} })}>Vehicle</MenuItem>
-                <MenuItem eventKey="3" onClick={e=>this.props.dispatch({ type: 'CHARACTER_NEW', payload:{ __card:'vehicle_large'} })}>Extended Vehicle</MenuItem>
-                <MenuItem eventKey="4" onClick={e=>this.props.dispatch({ type: 'CHARACTER_NEW', payload:{ __card:'unit'} })}>Unit</MenuItem>
-                <hr/>
-                <MenuItem eventKey="5" onClick={e=>this.props.dispatch({ type: 'CHARACTER_NEW', payload:{ __card:'gadget_small'} })}>Gadget</MenuItem>
+               <DropdownButton variant="primary" size="sm" title="New"  id="new_model" >
+                <Dropdown.Item eventKey="1" onClick={e=>this.props.dispatch({ type: 'CHARACTER_NEW' })}>Character</Dropdown.Item>
+                <Dropdown.Item eventKey="2" onClick={e=>this.props.dispatch({ type: 'CHARACTER_NEW', payload:{ __card:'vehicle'} })}>Vehicle</Dropdown.Item>
+                <Dropdown.Item eventKey="3" onClick={e=>this.props.dispatch({ type: 'CHARACTER_NEW', payload:{ __card:'vehicle_large'} })}>Extended Vehicle</Dropdown.Item>
+                <Dropdown.Item eventKey="4" onClick={e=>this.props.dispatch({ type: 'CHARACTER_NEW', payload:{ __card:'unit'} })}>Unit</Dropdown.Item>
+                <Dropdown.Divider />
+                <Dropdown.Item eventKey="5" onClick={e=>this.props.dispatch({ type: 'CHARACTER_NEW', payload:{ __card:'gadget_small'} })}>Gadget</Dropdown.Item>
                </DropdownButton>
               
                 
-                <FileField style={{display:"block",margin: "5px 0 5px 0"}} accept=".yaml" onChange={e => loadCharacter(e, (file) => this.props.dispatch({ type: 'CHARACTER_LOAD', payload: file }))}><Button block  bsSize="small" bsStyle="success"><Glyphicon glyph="upload" /> Load .Yaml</Button></FileField>
+                <FileField style={{display:"block",margin: "5px 0 5px 0"}} accept=".yaml" onChange={e => loadCharacter(e, (file) => this.props.dispatch({ type: 'CHARACTER_LOAD', payload: file }))}><Button block size="sm" variant="success"> Load .Yaml</Button></FileField>
                 
-                <Button block bsSize="small" onClick={e=>downloadCharacters(this.props.cast)} bsStyle="warning"><Glyphicon glyph="download" /> Download as .Yaml</Button>
-                <Button block bsSize="small" onClick={e=>downloadCharactersAsImages(this.props.cast)} bsStyle="danger"><Glyphicon glyph="download" /> Download as Single Images</Button>
-                <Button block bsSize="small" onClick={e=>downloadCharactersAsPDF(this.props.cast, null,this.status.bind(this))} bsStyle="danger"><Glyphicon glyph="download" /> Download as PDF {this.state.status}</Button>
-                <Button block bsSize="small" onClick={e=> {if (confirm('Are you sure? This will wipe all the current cards! It is a bloody nuke!')) this.props.dispatch({type: 'CAST_CLEAR'});}} bsStyle="info"><Glyphicon glyph="trash" /> Reset all</Button>
+                <Button block size="sm" onClick={e=>downloadCharacters(this.props.cast)} variant="warning"> Download as .Yaml</Button>
+                <Button block size="sm" onClick={e=>downloadCharactersAsImages(this.props.cast)} variant="danger"> Download as Single Images</Button>
+                <Button block size="sm" onClick={e=>downloadCharactersAsPDF(this.props.cast, null,this.status.bind(this))} variant="danger"> Download as PDF {this.state.status}</Button>
+                <Button block size="sm" onClick={e=> {if (confirm('Are you sure? This will wipe all the current cards! It is a bloody nuke!')) this.props.dispatch({type: 'CAST_CLEAR'});}} variant="info"> Reset all</Button>
                </div>
             
         </div>
@@ -281,7 +281,7 @@ export class Help extends React.Component {
         return <div className="ui paper" style={{margin:5}} >
 
        
-        <Button block bsSize="small" onClick={() => this.setState({ open: !this.state.open })} bsStyle="default">Help</Button>
+        <Button block size="sm" onClick={() => this.setState({ open: !this.state.open })} variant="secondary">Help</Button>
         <Collapse in={this.state.open}><div className="help" dangerouslySetInnerHTML={{__html:marked(require("!raw-loader!../HELP.md"))}} ></div></Collapse>
 
 
@@ -298,8 +298,8 @@ const downloadSnapshot=function(state)
 
 export class Rescue extends React.Component {
     render(){
-        return <div className="ui paper"> <DropdownButton bsStyle="primary" bsSize="xsmall" title="Debug"  id="new_model" dropup >
-            <MenuItem eventKey="1" onClick={e=>downloadSnapshot(this.props.state)}>Download data snapshot</MenuItem>
+        return <div className="ui paper"> <DropdownButton variant="primary" size="sm" title="Debug"  id="new_model" dropup >
+            <Dropdown.Item eventKey="1" onClick={e=>downloadSnapshot(this.props.state)}>Download data snapshot</Dropdown.Item>
        </DropdownButton></div>
     }
 }

@@ -1,7 +1,7 @@
 /* eslint-disable */
 import React from 'react'
 import {connect} from 'react-redux'
-import {DropdownButton, MenuItem} from 'react-bootstrap';
+import {Dropdown, DropdownButton} from 'react-bootstrap';
 import slug from 'slug';
 import '../assets/fonts/din-cond/style.css';
 import '../assets/fonts/veneer3/style.css';
@@ -453,11 +453,11 @@ export class Card extends React.Component {
             </div>
             <div className="ui paper" style={{position:"absolute", right:0}}>
 
-            <DropdownButton bsSize="xsmall" title="" bsStyle="warning" id={"ddb-"+id} >
-            <MenuItem eventKey="1" onClick={e => {this.props.dispatch({ type: 'CHARACTER_REMOVE', payload: { id } })}}>Remove</MenuItem>
-            <MenuItem eventKey="2" onClick={e => { downloadSingleCharacter(this.props.character)}}>Download</MenuItem>
-            <MenuItem eventKey="3" onClick={e => { sendAsImage(id, "7TV_cast-"+slug(this.props.character.name||this.props.character.id)+".png")}}>Download as Single Image</MenuItem>
-            <MenuItem eventKey="4" onClick={e => { sendAsImage(id, "7TV_cast-"+slug(this.props.character.name||this.props.character.id)+"_{n}.png",{selector:'.cellophan'})}}>Download as Separate Images</MenuItem>
+            <DropdownButton size="sm" title="" variant="warning" id={"ddb-"+id} >
+            <Dropdown.Item eventKey="1" onClick={e => {this.props.dispatch({ type: 'CHARACTER_REMOVE', payload: { id } })}}>Remove</Dropdown.Item>
+            <Dropdown.Item eventKey="2" onClick={e => { downloadSingleCharacter(this.props.character)}}>Download</Dropdown.Item>
+            <Dropdown.Item eventKey="3" onClick={e => { sendAsImage(id, "7TV_cast-"+slug(this.props.character.name||this.props.character.id)+".png")}}>Download as Single Image</Dropdown.Item>
+            <Dropdown.Item eventKey="4" onClick={e => { sendAsImage(id, "7TV_cast-"+slug(this.props.character.name||this.props.character.id)+"_{n}.png",{selector:'.cellophan'})}}>Download as Separate Images</Dropdown.Item>
             </DropdownButton></div></div>)
     }
 }

@@ -1,7 +1,7 @@
 /* eslint-disable */
 import React from 'react'
 import {connect} from 'react-redux'
-import {Button, FormControl, FormGroup, Glyphicon, InputGroup, Label, Panel, PanelGroup} from 'react-bootstrap'
+import {Accordion, Badge, Button, FormControl, FormGroup, InputGroup} from 'react-bootstrap'
 import Yaml from 'js-yaml';
 import {readContext} from '../lib/helpers'
 import {Marked} from './Ui'
@@ -77,9 +77,9 @@ class TraitSelect extends React.Component {
                         return <option key={j} value={JSON.stringify(parseTrait(label, value))}>{value.category} - {label}</option>
                     })}</optgroup>
                 })}
-            </FormControl><InputGroup.Button><Button bsStyle="success" onClick={e => {
+            </FormControl><InputGroup.Text><Button variant="success" onClick={e => {
                 this.handleClick(e)
-            }}>Add</Button></InputGroup.Button></InputGroup></FormGroup>
+            }}>Add</Button></InputGroup.Text></InputGroup></FormGroup>
     }
 }
 
@@ -193,22 +193,22 @@ export class ProfileSelector extends React.Component {
 
         return <div className="profileSelector">
             <h4>Select a character or Create new</h4>
-            <PanelGroup accordion id="profileSelector">
+            <Accordion>
                 {Object.entries(this.state.casting).map((entry, i) => {
                     let [key, chr] = entry;
-                    return <Panel eventKey={i} key={i}>
-                        <Panel.Heading><Panel.Title toggle>{key}</Panel.Title></Panel.Heading>
-                        <Panel.Body collapsible>
+                    return <Accordion.Item eventKey={String(i)} key={i}>
+                        <Accordion.Header>{key}</Accordion.Header>
+                        <Accordion.Body>
                             <div className="listing">{Object.entries(chr).map(
                                 (item, j) => {
                                     let [name, char] = item;
                                     return <MiniCard character={item} key={j} onClick={e => fromTemplate(char)}/>
                                 }
                             )}</div>
-                        </Panel.Body>
-                    </Panel>
+                        </Accordion.Body>
+                    </Accordion.Item>
                 })}
-            </PanelGroup>
+            </Accordion>
 
         </div>
     }
@@ -221,9 +221,8 @@ export class MiniCard extends React.Component {
     render() {
         let [idx, item] = this.props.character;
         return <dl className={"miniCard "}>
-            <dt>{item.name} {item.ratings ? `(${item.ratings})` : ''} {item.__card ? '' : <Label>Incomplete</Label>}
-                <Button bsStyle='primary' bsSize="xsmall" onClick={this.props.onClick}><Glyphicon
-                    glyph="plus"></Glyphicon></Button></dt>
+            <dt>{item.name} {item.ratings ? `(${item.ratings})` : ''} {item.__card ? '' : <Badge bg="warning">Incomplete</Badge>}
+                <Button variant='primary' size="sm" onClick={this.props.onClick}>+</Button></dt>
             <dd><Marked md={item.description}/></dd>
 
         </dl>

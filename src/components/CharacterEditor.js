@@ -2,9 +2,9 @@
 import React from 'react'
 import {Button} from 'react-bootstrap'
 
-import Form from "react-jsonschema-form";
+import Form from '@rjsf/core';
+import validator from '@rjsf/validator-ajv8';
 
-import '../assets/bootstrap/css/paper.min.css'
 import '../assets/editor.css'
 import {
     CollapseObjectField,
@@ -84,7 +84,8 @@ export class CharacterEditor extends React.Component {
                 formContext = {character}
                 widgets={widgets}
                 fields={fields}
-                ><Button bsStyle="danger" block type="submit">Validate</Button></Form>
+                validator={validator}
+                ><Button variant="danger" block type="submit">Validate</Button></Form>
                 </div>
         </div>
     }

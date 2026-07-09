@@ -1,12 +1,12 @@
 /* eslint-disable */
 import React from 'react';
-import {DescriptionField} from "react-jsonschema-form";
-import TextAreaWidget from "react-jsonschema-form/lib/components/widgets/TextareaWidget";
-import FileWidget from "react-jsonschema-form/lib/components/widgets/FileWidget";
-import ObjectField from "react-jsonschema-form/lib/components/fields/ObjectField";
-import ArrayField from "react-jsonschema-form/lib/components/fields/ArrayField";
+import DescriptionField from "@rjsf/core/lib/components/templates/DescriptionField";
+import TextareaWidget from "@rjsf/core/lib/components/widgets/TextareaWidget";
+import FileWidget from "@rjsf/core/lib/components/widgets/FileWidget";
+import ObjectField from "@rjsf/core/lib/components/fields/ObjectField";
+import ArrayField from "@rjsf/core/lib/components/fields/ArrayField";
 
-import {Button, ButtonGroup, ButtonToolbar, Glyphicon, ToggleButton, ToggleButtonGroup} from "react-bootstrap";
+import {Button, ButtonGroup, ButtonToolbar, ToggleButton, ToggleButtonGroup} from "react-bootstrap";
 import {blobToDataURI, insertAtCaret, parseDataUri, sendAsFile} from '../lib/helpers'
 import format from 'string-template'
 
@@ -83,7 +83,7 @@ export function ToolTextareaWidget(props) {
     return (
         <div>
             {parseTextTools(options.textTools, {...props})}
-            <TextAreaWidget {...props}/>
+            <TextareaWidget {...props}/>
         </div>)
 }
 
@@ -162,17 +162,16 @@ export class PictureWidget extends React.Component {
             <ReactCrop src={this.props.value || ""} crop={this.state.crop}
                        onChange={(crop, pixelCrop) => this.cropHandler(crop, pixelCrop, name)}/>
             <br/>
-            <Button onClick={this.updateHandler} bsSize="xsmall" bsStyle="danger"
-                    disabled={!!!this.props.value}><Glyphicon glyph="pencil"/> Crop</Button>
+            <Button onClick={this.updateHandler} size="sm" variant="danger"
+                    disabled={!!!this.props.value}> Crop</Button>
             <Button onClick={e => {
                 sendAsFile(decodeURIComponent(name), data, mime)
-            }} bsSize="xsmall" bsStyle="info" disabled={!!!this.props.value}><Glyphicon
-                glyph="download"/> Download</Button>
-            <Button onClick={this.bkgRemovalHandler} bsSize="xsmall" bsStyle="success"
-                    disabled={this.state.progress || !!!this.props.value}><Glyphicon glyph="scissors"/> Remove
-                background {this.state.progress ? <Glyphicon glyph='hourglass'/> : ''}</Button>
-            <Button onClick={this.removeHandler} bsSize="xsmall" bsStyle="warning"
-                    disabled={!!!this.props.value}><Glyphicon glyph="remove"/> Remove</Button>
+            }} size="sm" variant="info" disabled={!!!this.props.value}> Download</Button>
+            <Button onClick={this.bkgRemovalHandler} size="sm" variant="success"
+                    disabled={this.state.progress || !!!this.props.value}> Remove
+                background {this.state.progress ? '' : ''}</Button>
+            <Button onClick={this.removeHandler} size="sm" variant="warning"
+                    disabled={!!!this.props.value}> Remove</Button>
             <hr/>
             <FileWidget {...fileprops}/>
         </div>
