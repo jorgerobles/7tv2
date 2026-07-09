@@ -1,0 +1,51 @@
+schema: spec-driven
+
+context: |
+  Project: 7TV Studios Casting Agency (8tv v0.6.3)
+  Description: Character sheet generator for the 7TV tabletop RPG system
+  Tech stack: React 18, Redux 4, CRA (react-scripts 5), Bootstrap 3, SCSS, jQuery
+  Tests: Jest + React Testing Library
+  No TypeScript — 100% JavaScript with class components
+
+  Architecture: SPA monolítico sin enrutador
+    - index.js → store + locale + mount
+    - App.js → SplitPane (sidebar + canvas)
+    - Toolbar → New/Load/Download actions
+    - CharacterEditor → react-jsonschema-form (abandonado)
+    - Card → CardFront + CardBack por tipo (model, vehicle, unit, gadget)
+    - Ui.js → helpers de exportación (YAML, PNG, PDF)
+    - themes/ → 5 temas autocontenidos (core, fantasy, apocalypse, eighties, pulp)
+
+  Key issues from AUDIT.md:
+    - 0% TypeScript, 100% class components, no hooks
+    - Redux legacy (action types como strings, store exportado globalmente)
+    - react-jsonschema-form v1.8.1 (archived)
+    - redux-localstorage rc5 (abandonado)
+    - react-bootstrap 0.33.1 + Bootstrap 3.3.7 + jQuery vendored
+    - 5+ dependencias muertas (jquery, raw-loader, chunk, sort-by, random-name)
+    - 0% test coverage (1 test obsoleto)
+    - CSS themes duplicados (~60-70 líneas boilerplate)
+    - dangerouslySetInnerHTML sin sanitizar con marked()
+    - Bug: renderGadget pone theme al final del className
+
+  Theme system (just refactored):
+    - 5 self-contained theme packages en src/themes/{id}/
+    - Cada uno con index.js + theme.scss + images/
+    - CSS se carga via side-effect import desde cada theme
+    - ThemeRegistry con getTheme(), getAllThemes(), registerTheme()
+    - ThemeProvider + useTheme() hooks
+    - buildCardClassName() corrige bug de renderGadget
+    - 92 tests
+
+rules:
+  proposal:
+    - Reference AUDIT.md section numbers for each finding
+    - Include specific file paths affected
+    - Prioritize by risk (critical → moderate → enhancement)
+  tasks:
+    - Each task must have a test requirement
+    - Follow TDD: test first, then implementation
+    - Max 2 hours per task
+  spec:
+    - Must include current behavior, desired behavior, and migration path
+    - Include breaking change warnings
