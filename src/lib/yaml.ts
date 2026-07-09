@@ -1,5 +1,14 @@
 import Yaml from 'js-yaml';
-import cleanDeep from 'clean-deep';
+
+function cleanDeep(obj: Record<string, unknown>): Record<string, unknown> {
+  const result: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(obj)) {
+    if (value !== undefined) {
+      result[key] = value;
+    }
+  }
+  return result;
+}
 
 export const loadYamlFile = (file: File, asSingleFile = false) => {
   return () => {
@@ -33,12 +42,7 @@ export const saveYamlFile = (
     return docs.map((doc) => {
       try {
         return Yaml.safeDump(
-          cleanDeep(doc as Record<string, unknown>, {
-            emptyArrays: false,
-            emptyObjects: false,
-            emptyStrings: false,
-            nullValues: false,
-          }),
+          cleanDeep(doc as Record<string, unknown>),
           options,
         );
       } catch (e) {

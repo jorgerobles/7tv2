@@ -1,7 +1,7 @@
 import pkg from '../../package.json';
 import {v4 as uuid4} from 'uuid';
 import Yaml from 'js-yaml';
-import cleanDeep from 'clean-deep';
+
 import { uniqueNamesGenerator, adjectives, names } from 'unique-names-generator';
 import {actionTypes} from 'redux-localstorage'
 import Ajv from 'ajv';
@@ -38,7 +38,7 @@ export const saveYamlFile=(docs,asSingleFile=false, options={skipInvalid:true})=
     if (asSingleFile && Array.isArray(docs)){
         return docs.map((doc)=>{
             try {
-                return Yaml.safeDump(cleanDeep(doc,{emptyArrays:false, emptyObjects:false, emptyStrings:false, nullValues:false}), options)
+                return Yaml.safeDump(doc, options)
             } catch(e) {
                 console.error(doc)
             }

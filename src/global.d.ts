@@ -6,6 +6,3 @@ declare module 'js-yaml' {
   export function safeDump(input: unknown, options?: Record<string, unknown>): string;
 }
 
-declare module 'clean-deep' {
-  export default function cleanDeep(obj: Record<string, unknown>, options?: Record<string, unknown>): Record<string, unknown>;
-}
