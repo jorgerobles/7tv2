@@ -11,12 +11,14 @@ jest.mock('./Ui', () => ({
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { Provider } from 'react-redux';
-import { createStore } from 'redux';
+import { configureStore } from '@reduxjs/toolkit';
 import App from './App';
 
-const createMockStore = () => createStore(() => ({
-  character: { currentCharacter: null, cast: [] },
-}));
+const createMockStore = () => configureStore({
+  reducer: {
+    character: (state = { currentCharacter: null, cast: [] }) => state,
+  },
+});
 
 it('renders without crashing', () => {
   const store = createMockStore();
