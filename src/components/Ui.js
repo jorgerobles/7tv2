@@ -4,7 +4,7 @@ import { connect } from 'react-redux'
 import Queue from 'promise-queue';
 import ReactDOM from 'react-dom';
 import { marked } from 'marked';
-import { loadYamlFile, saveYamlFile } from '../reducers/index';
+import { loadYamlFile, saveYamlFile } from '../lib/yaml';
 import { SplitButton, MenuItem, Button, ButtonToolbar, Glyphicon, DropdownButton, Collapse, Accordion} from 'react-bootstrap';
 import { sendAsFile, sendAsImage, getAsImage } from '../lib/helpers'
 import slug from 'slug';
@@ -264,7 +264,7 @@ export class Toolbar extends React.Component {
 }
 
 Toolbar = connect(
-    (state)=>{return {cast: state.cast}}
+    (state)=>{return {cast: state.character ? state.character.cast : state.cast}}
 )(Toolbar);
 
 

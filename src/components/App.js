@@ -44,17 +44,22 @@ class App extends Component {
   }
 }
 
+import {
+  characterSelect,
+  characterUpdate,
+} from '../store';
+
 export default App = connect(
   (state)=>{
-    return state
+    return state.character
   },
   (dispatch)=>{
     return {
       deselectCharacter:()=>{
-        dispatch({type:"CHARACTER_SELECT",payload: {id:null}})
+        dispatch(characterSelect({id:null}))
       },
       updateCharacter: (data)=>{
-        dispatch({type:"CHARACTER_UPDATE",payload: data.formData})
+        dispatch(characterUpdate(data.formData))
       }
     }
   })(App);

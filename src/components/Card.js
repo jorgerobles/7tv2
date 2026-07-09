@@ -462,5 +462,5 @@ export class Card extends React.Component {
 }
 
 Card = connect((state)=>{
-    return { currentCharacter: state.currentCharacter}
+    return { currentCharacter: state.character ? state.character.currentCharacter : state.currentCharacter}
 })(Card);
