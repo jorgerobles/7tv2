@@ -10,6 +10,7 @@ import {sendAsImage} from '../lib/helpers'
 import Yaml from "js-yaml"
 
 import {T, zip} from '../index'
+import { buildCardClassName } from '../themes'
 
 
 import {downloadSingleCharacter, Marked} from './Ui'
@@ -197,7 +198,7 @@ export class CardFront extends React.Component {
         let sfx = this.props.character.special_effects || [];
         let { capacity=0, armour=0, defence=0 } = this.props.character.stats;
 
-        return <div className="cellophan"><div className={[theme,"card",card,"front"].join(' ')}>
+        return <div className="cellophan"><div className={buildCardClassName({theme, cardType:card, side:'front'})}>
         <div className="background" style={{filter:`hue-rotate(${__tint}deg)`}}></div>
         <div className="foreground">
             <Title name={name} type={type} />
@@ -224,7 +225,7 @@ export class CardFront extends React.Component {
         let { move=0, defence=0, armour=0, capacity=0, hood=0, body=0, engine=0, trunk=0, chassis=0 } = this.props.character.stats;
         let vehicle=Object.keys(type)[0].toLowerCase();
 
-        return <div className="cellophan"><div className={[theme,"card",card,"front"].join(' ')}>
+        return <div className="cellophan"><div className={buildCardClassName({theme, cardType:card, side:'front'})}>
         <div className="background" style={{filter:`hue-rotate(${__tint}deg)`}}></div>
         <div className="foreground">
             <Title name={name}/>
@@ -244,7 +245,7 @@ export class CardFront extends React.Component {
     {
         let {__custom} = this.props.character;
         let __tint = __custom? __custom.tint : 0
-        return <div className="cellophan"><div className={[theme,"card",card,"front",].join(' ')}>
+        return <div className="cellophan"><div className={buildCardClassName({theme, cardType:card, side:'front'})}>
         <div className="background" style={{filter:`hue-rotate(${__tint}deg)`}}></div>
         <div className="foreground"></div>
         </div></div>
@@ -259,7 +260,7 @@ export class CardFront extends React.Component {
         let tags = this.props.character.genres || []
         let __genres= __custom ? __custom.genres: null
 
-        return <div className="cellophan"><div className={[theme,"card",card,"front",role.toLowerCase(), type.toLowerCase()].join(' ')}>
+        return <div className="cellophan"><div className={buildCardClassName({theme, cardType:card, side:'front', role, type})}>
              <div className="background" style={{filter:`hue-rotate(${__tint}deg)`}}></div>
             <div className="foreground" >
             <Title name={name} alignment={T(role)} type={type} />
@@ -283,7 +284,7 @@ export class CardFront extends React.Component {
         let sfx = this.props.character.special_effects;
         let { health, ratings, weapons, name, role, type, notes='',__custom } = this.props.character
         let __tint = __custom? __custom.tint : 0
-        return <div className="cellophan"><div className={["card",card,"front",theme].join(' ')}>
+        return <div className="cellophan"><div className={buildCardClassName({theme, cardType:card, side:'front'})}>
             <div className="background" style={{filter:`hue-rotate(${__tint}deg)`}}></div>
             <div className="foreground" ></div>
         </div></div>
@@ -318,7 +319,7 @@ export class CardBack extends React.Component {
         let sfx = this.props.character.special_effects||[];
         let {name, type="",notes="",weapons=[], description="", __custom} = this.props.character
         let __tint = __custom? __custom.tint : 0
-        return <div className="cellophan"><div className={[theme,"card",card,"back",].join(' ')}>
+        return <div className="cellophan"><div className={buildCardClassName({theme, cardType:card, side:'back'})}>
         <div className="background" style={{filter:`hue-rotate(${__tint}deg)`}}></div>
         <div className="foreground">
             <Title name={name} type={type} />
@@ -344,7 +345,7 @@ export class CardBack extends React.Component {
         let __tint = __custom? __custom.tint : 0
         let vehicle=Object.keys(type)[0].toLowerCase();
 
-        return <div className="cellophan"><div className={[theme,"card",card,"back",].join(' ')}>
+        return <div className="cellophan"><div className={buildCardClassName({theme, cardType:card, side:'back'})}>
         <div className="background" style={{filter:`hue-rotate(${__tint}deg)`}}></div>
         <div className="foreground">
             <Title name={name}  />
@@ -369,7 +370,7 @@ export class CardBack extends React.Component {
         let __tint = __custom? __custom.tint : 0
         let tags = this.props.character.genres || []
         let __genres= __custom ? __custom.genres: null
-        return <div className="cellophan"><div className={[theme,"card",card,"back",].join(' ')}>
+        return <div className="cellophan"><div className={buildCardClassName({theme, cardType:card, side:'back'})}>
             <div className="background" style={{filter:`hue-rotate(${__tint}deg)`}}></div>
             <div className="foreground">
             <Title name={name} alignment={T(role)} type={type} />
@@ -390,7 +391,7 @@ export class CardBack extends React.Component {
         let __tint = __custom? __custom.tint : 0
 
 
-        return <div className="cellophan"><div className={[theme,"card",card,"back",role.toLowerCase(), type.toLowerCase()].join(' ')}>
+        return <div className="cellophan"><div className={buildCardClassName({theme, cardType:card, side:'back', role, type})}>
             <div className="background" style={{filter:`hue-rotate(${__tint}deg)`}}></div>
             <div className="foreground">
             <Title name={name} alignment={T(role)} type={type} />
@@ -422,7 +423,7 @@ export class CardBack extends React.Component {
             return String(value!==undefined? value:"").length
         }))
 
-        return <div className="cellophan"><div className={["card",card,"back",theme].join(' ')}>
+        return <div className="cellophan"><div className={buildCardClassName({theme, cardType:card, side:'back'})}>
             <div className="background" style={{filter:`hue-rotate(${__tint}deg)`}}></div>
             <div className="foreground">
             <Title name={name}  />

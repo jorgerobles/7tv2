@@ -4,6 +4,7 @@ import { connect } from 'react-redux'
 import { Card } from './Card'
 import { Toolbar, Help, Rescue } from './Ui'
 import { CharacterEditor } from './CharacterEditor'
+import { ThemeProvider } from '../themes'
 import SplitPane from '@andrewray/react-split-pane'
 import '../assets/resizer.css'
 import { isChrome } from 'react-device-detect'
@@ -16,7 +17,9 @@ const ChromeNag=function(){
 
 class App extends Component {
   render() {
+    const activeTheme = this.getActiveTheme();
     return (
+      <ThemeProvider theme={activeTheme}>
       <div className="App">
         
         <SplitPane split="vertical" minSize={300} 
@@ -40,7 +43,14 @@ class App extends Component {
           }</div>
         </SplitPane>
       </div>
+      </ThemeProvider>
     );
+  }
+
+  getActiveTheme() {
+    if (!this.props.currentCharacter) return 'core';
+    const char = this.props.cast.find(c => c.id === this.props.currentCharacter);
+    return (char && char.__theme) || 'core';
   }
 }
 
