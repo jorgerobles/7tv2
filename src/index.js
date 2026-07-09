@@ -4,6 +4,7 @@ import { Provider } from 'react-redux';
 import { PersistGate } from 'redux-persist/integration/react';
 import { store, persistor } from './store';
 import App from './components/App';
+import 'bootstrap/dist/css/bootstrap.min.css';
 import './assets/index.css';
 import './assets/icons/css/7tv2-core.css';
 import './assets/icons/css/7tv2-fantasy.css';
