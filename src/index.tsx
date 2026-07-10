@@ -1,4 +1,3 @@
-import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { Provider } from 'react-redux';
 import { PersistGate } from 'redux-persist/integration/react';
@@ -15,18 +14,18 @@ import Locale from './lib/simple-locale';
 export const LOCALSTORAGE_KEY = 'Studios7TV';
 export const locale = new Locale({ gb_EN: 'gb_EN' });
 
-locale.load(locale.gb_EN, require('./i18n/gb_EN.json'));
-locale.set(locale.gb_EN);
+locale.load('gb_EN', require('./i18n/gb_EN.json') as Record<string, unknown>);
+locale.set('gb_EN');
 
-export const T = (str = '', params = {}) => {
+export const T = (str = '', params: Record<string, string> = {}): string => {
   return locale.get(str, params);
 };
 
-export const zip = function (arr) {
-  return arr.reduce(function (obj, [k, v]) { return { ...obj, [k]: v } }, {});
+export const zip = (arr: [string, unknown][]): Record<string, unknown> => {
+  return arr.reduce<Record<string, unknown>>((obj, [k, v]) => ({ ...obj, [k]: v }), {});
 };
 
-const container = document.getElementById('root');
+const container = document.getElementById('root') as HTMLElement;
 const root = createRoot(container);
 
 root.render(
