@@ -17,10 +17,10 @@ export const loadYamlFile = (file: File, asSingleFile = false) => {
       reader.onload = (data) => {
         try {
           if (asSingleFile) {
-            accept(Yaml.safeLoad(reader.result as string) as unknown);
+            accept(Yaml.load(reader.result as string) as unknown);
           } else {
             const objs: unknown[] = [];
-            Yaml.safeLoadAll(reader.result as string, (obj: unknown) => { objs.push(obj); });
+            Yaml.loadAll(reader.result as string, (obj: unknown) => { objs.push(obj); });
             accept(objs);
           }
         } catch (e) {
@@ -41,7 +41,7 @@ export const saveYamlFile = (
   if (asSingleFile && Array.isArray(docs)) {
     return docs.map((doc) => {
       try {
-        return Yaml.safeDump(
+        return Yaml.dump(
           cleanDeep(doc as Record<string, unknown>),
           options,
         );
@@ -51,5 +51,5 @@ export const saveYamlFile = (
       return null;
     }).join('\n---\n');
   }
-  return Yaml.safeDump(docs, options);
+  return Yaml.dump(docs, options);
 };
