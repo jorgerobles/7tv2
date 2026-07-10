@@ -143,11 +143,4 @@ interface RequireContext {
   (id: string): unknown;
 }
 
-export const readContext = (ctx: RequireContext): Record<string, unknown> => {
-  const keys = ctx.keys();
-  const values = keys.map((k: string) => ctx(k));
-  return keys.reduce(
-    (obj: Record<string, unknown>, k: string, i: number) => ({ ...obj, [k]: values[i] }),
-    {}
-  );
-};
+
