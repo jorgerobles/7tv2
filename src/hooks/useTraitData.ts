@@ -1,9 +1,15 @@
 import { useState, useEffect } from 'react'
 
-export function useTraitData(loader) {
-  const [data, setData] = useState({})
+interface TraitDataState<T> {
+  data: T;
+  loading: boolean;
+  error: Error | null;
+}
+
+export function useTraitData<T = Record<string, unknown>>(loader: () => Promise<T>): TraitDataState<T> {
+  const [data, setData] = useState<T>({} as T)
   const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(null)
+  const [error, setError] = useState<Error | null>(null)
 
   useEffect(() => {
     let cancelled = false
@@ -13,13 +19,13 @@ export function useTraitData(loader) {
     Promise.resolve(loader())
       .then((result) => {
         if (!cancelled) {
-          setData(result || {})
+          setData(result || ({} as T))
           setLoading(false)
         }
       })
       .catch((err) => {
         if (!cancelled) {
-          setError(err)
+          setError(err as Error)
           setLoading(false)
         }
       })
