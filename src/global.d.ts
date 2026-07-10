@@ -1,9 +1,20 @@
 declare function require(path: string): unknown;
 
+interface ImportMeta {
+  glob<T = Record<string, unknown>>(
+    pattern: string,
+    options?: {
+      eager?: boolean;
+      query?: string;
+      import?: string;
+    }
+  ): T;
+}
+
 declare module 'js-yaml' {
-  export function safeLoad(input: string): unknown;
-  export function safeLoadAll(input: string, callback?: (doc: unknown) => void): unknown[];
-  export function safeDump(input: unknown, options?: Record<string, unknown>): string;
+  export function load(input: string): unknown;
+  export function loadAll(input: string, callback?: (doc: unknown) => void): unknown[];
+  export function dump(input: unknown, options?: Record<string, unknown>): string;
 }
 
 declare module '*.yaml' {
@@ -11,14 +22,14 @@ declare module '*.yaml' {
   export default data;
 }
 
+declare module '*.yaml?url' {
+  const url: string;
+  export default url;
+}
+
 declare module '*.yml' {
   const data: unknown;
   export default data;
-}
-
-declare module '!raw-loader!*' {
-  const content: string;
-  export default content;
 }
 
 declare module '*.scss' {
@@ -29,38 +40,6 @@ declare module '*.scss' {
 declare module '*.css' {
   const content: string;
   export default content;
-}
-
-declare module 'sort-by' {
-  export default function sortBy<T>(...args: string[]): (a: T, b: T) => number;
-}
-
-interface __WebpackModuleApi {
-  RequireContext: {
-    keys: () => string[];
-    (id: string): unknown;
-    <T>(id: string): T;
-    resolve: (id: string) => string;
-  };
-}
-
-declare function require(
-  context: string,
-  callback: (name: string) => void,
-  chunk?: RegExp,
-  mode?: string,
-  recursive?: boolean
-): __WebpackModuleApi.RequireContext;
-
-declare namespace NodeJS {
-  interface Require {
-    context: (
-      directory: string,
-      useSubdirectories?: boolean,
-      regExp?: RegExp,
-      mode?: string
-    ) => __WebpackModuleApi.RequireContext;
-  }
 }
 
 interface Window {

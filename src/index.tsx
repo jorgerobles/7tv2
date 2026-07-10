@@ -10,11 +10,12 @@ import './assets/icons/css/7tv2-fantasy.css';
 import './assets/icons/css/7tv2-eighties.css';
 
 import Locale from './lib/simple-locale';
+import gbEn from './i18n/gb_EN.json';
 
 export const LOCALSTORAGE_KEY = 'Studios7TV';
 export const locale = new Locale({ gb_EN: 'gb_EN' });
 
-locale.load('gb_EN', require('./i18n/gb_EN.json') as Record<string, unknown>);
+locale.load('gb_EN', gbEn);
 locale.set('gb_EN');
 
 export const T = (str = '', params: Record<string, string> = {}): string => {

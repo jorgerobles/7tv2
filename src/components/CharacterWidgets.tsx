@@ -1,12 +1,13 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Accordion, Badge, Button, Form, InputGroup } from 'react-bootstrap';
 import Yaml from 'js-yaml';
-import { readContext } from '../lib/helpers';
+
 import { Marked } from './Ui';
 import { getProperty } from 'dot-prop';
 import { useAppDispatch } from '../store/hooks';
 import { characterNew } from '../store';
 import { useTraitData } from '../hooks/useTraitData';
+import modsUrl from '../data/mods.yaml?url';
 
 interface Widget {
   formData: Record<string, unknown>[];
@@ -32,18 +33,22 @@ interface CharacterEntry {
   [key: string]: unknown;
 }
 
-const req = require as unknown as { context: (path: string, deep?: boolean, filter?: RegExp) => __WebpackModuleApi["RequireContext"] };
+const PROFILES = import.meta.glob('../data/casts/**/*.yaml', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+const ALL_SFX = import.meta.glob('../data/sfx/**/*.yaml', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
 
-const PROFILES = readContext(req.context('../data/casts'));
-const SFX = readContext(req.context('../data/sfx', true, /v[0-9]+-sfx/));
-const SQ = readContext(req.context('../data/sfx', true, /v[0-9]+-sq/));
+const SFX: Record<string, string> = {};
+const SQ: Record<string, string> = {};
+for (const [key, url] of Object.entries(ALL_SFX)) {
+  if (/v[0-9]+-sfx/.test(key)) SFX[key] = url;
+  if (/v[0-9]+-sq/.test(key)) SQ[key] = url;
+}
 
 const loadContext = (context: Record<string, string>): Promise<Record<string, Record<string, unknown>[]>[]> => {
   const fileName = (file: string) => file.replace(/(^\.\/)|(\.yaml$)/gi, '').replace(/_/gi, ' ');
   return Promise.all(Object.entries(context).map(([file, path]) => {
     return fetch(path).then((response) => {
       return response.text().then(function (txt) {
-        return { [fileName(file)]: Yaml.safeLoadAll(txt) as Record<string, unknown>[] };
+        return { [fileName(file)]: Yaml.loadAll(txt) as Record<string, unknown>[] };
       });
     });
   }));
@@ -126,9 +131,9 @@ export function SQSelect(props: TraitSelectProps) {
 
 export function ModSelect(props: TraitSelectProps) {
   const loader = useCallback(() =>
-    fetch(require('../data/mods.yaml') as string).then((response) => {
+    fetch(modsUrl).then((response) => {
       return response.text().then(function (txt) {
-        return (Yaml.safeLoad(txt) as Record<string, Record<string, unknown>>) || {};
+        return (Yaml.load(txt) as Record<string, Record<string, unknown>>) || {};
       });
     }), []);
 

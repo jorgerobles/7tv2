@@ -14,6 +14,10 @@ import {
 import { ModSelect, ProfileSelector, SFXSelect, SQSelect } from './CharacterWidgets';
 import { useAppSelector } from '../store/hooks';
 import type { Character } from '../types/character';
+
+const SCHEMAS = import.meta.glob('../data/*-schema.json', { eager: true, import: 'default' }) as Record<string, Record<string, unknown>>;
+const UISCHEMAS = import.meta.glob('../data/*-uischema.json', { eager: true, import: 'default' }) as Record<string, Record<string, unknown>>;
+
 const log = (type: string) => console.log.bind(console, type);
 
 const SfxArrayField = ToolArrayField([React.createElement(SFXSelect as React.ComponentType, { key: 'sfx' })]);
@@ -38,8 +42,10 @@ export function CharacterEditor({
     return <div className="paper characterEditor"><div style={{ margin: 20 }}><ProfileSelector /></div></div>;
 
   const card = character.__card.toLowerCase();
-  const uiSchema: Record<string, unknown> = require('../data/' + card + '-uischema.json') as Record<string, unknown>;
-  const schema: Record<string, unknown> = require('../data/' + card + '-schema.json') as Record<string, unknown>;
+  const schemaKey = Object.keys(SCHEMAS).find(k => k.includes(card + '-schema')) || '';
+  const uiSchemaKey = Object.keys(UISCHEMAS).find(k => k.includes(card + '-uischema')) || '';
+  const schema: Record<string, unknown> = SCHEMAS[schemaKey] || {};
+  const uiSchema: Record<string, unknown> = UISCHEMAS[uiSchemaKey] || {};
 
   const widgets: Record<string, unknown> = {
     toolTextareaWidget: ToolTextareaWidget,
