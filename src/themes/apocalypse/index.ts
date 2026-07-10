@@ -1,7 +1,7 @@
 import './theme.scss'
+import type { ThemeConfig } from '../../types/theme'
 
-/** @type {import('../types').ThemeConfig} */
-const apocalypse = {
+const apocalypse: ThemeConfig = {
   id: 'apocalypse',
   name: 'Apocalypse',
   textColor: '#58595b',

@@ -1,7 +1,7 @@
 import './theme.scss'
+import type { ThemeConfig } from '../../types/theme'
 
-/** @type {import('../types').ThemeConfig} */
-const pulp = {
+const pulp: ThemeConfig = {
   id: 'pulp',
   name: 'Pulp',
   textColor: '#58595b',
