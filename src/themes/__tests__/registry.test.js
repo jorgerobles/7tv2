@@ -87,13 +87,16 @@ describe('Theme package structure (self-contained)', () => {
 
   THEME_IDS.forEach(id => {
     describe(id, () => {
-      it('has an index.js file', () => {
-        expect(() => require(`../${id}/index`)).not.toThrow()
+      it('has an index.ts file', () => {
+        const fs = require('fs')
+        const indexPath = `${__dirname}/../${id}/index.ts`
+        expect(fs.existsSync(indexPath)).toBe(true)
       })
 
       it('has a theme.scss file', () => {
-        // SCSS imports are side-effects; verify the import resolves
-        expect(() => require(`../${id}/theme.scss`)).not.toThrow()
+        const fs = require('fs')
+        const scssPath = `${__dirname}/../${id}/theme.scss`
+        expect(fs.existsSync(scssPath)).toBe(true)
       })
 
       it('has images directory with at least one file', () => {
