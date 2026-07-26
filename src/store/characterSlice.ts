@@ -8,22 +8,17 @@ function randomName(): string {
   return uniqueNamesGenerator({ dictionaries: [adjectives, names], separator: ' ' });
 }
 
+const BLANKS = import.meta.glob('../data/*-blank.json', { eager: true, import: 'default' }) as Record<string, Record<string, unknown>>;
+
 const BLANK_CACHE: Record<string, Record<string, unknown>> = {};
 
-function getTemplateCharacterNew(cardType?: string): Record<string, unknown> {
+export function getTemplateCharacterNew(cardType?: string): Record<string, unknown> {
   const t = (cardType || 'model').toLowerCase();
   if (BLANK_CACHE[t]) return { ...BLANK_CACHE[t] };
-  try {
-    const mod = require(`../data/${t}-blank.json`);
-    BLANK_CACHE[t] = JSON.parse(JSON.stringify(mod));
-    return { ...BLANK_CACHE[t] };
-  } catch {
-    if (!BLANK_CACHE.model) {
-      const mod = require('../data/model-blank.json');
-      BLANK_CACHE.model = JSON.parse(JSON.stringify(mod));
-    }
-    return { ...BLANK_CACHE.model };
-  }
+  const matchKey = Object.keys(BLANKS).find((k) => k.endsWith(`/${t}-blank.json`));
+  const source = BLANKS[matchKey || '../data/model-blank.json'] || {};
+  BLANK_CACHE[t] = JSON.parse(JSON.stringify(source));
+  return { ...BLANK_CACHE[t] };
 }
 
 export interface CharacterState {

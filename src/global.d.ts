@@ -1,5 +1,3 @@
-declare function require(path: string): unknown;
-
 interface ImportMeta {
   glob<T = Record<string, unknown>>(
     pattern: string,
