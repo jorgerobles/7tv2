@@ -1,6 +1,8 @@
 import React, { useCallback } from 'react';
-import { Button } from 'react-bootstrap';
-import Form from '@rjsf/core';
+// Button variant policy (fase-6 design-system): primary = affirmative/submit, secondary = neutral,
+// danger = destructive (crop, remove, clear). Avoid info/success/warning unless semantically meaningful.
+import { Button, Container } from 'react-bootstrap';
+import { Form } from '@rjsf/react-bootstrap';
 import validator from '@rjsf/validator-ajv8';
 import '../assets/editor.css';
 import {
@@ -11,6 +13,7 @@ import {
   ToolArrayField,
   ToolTextareaWidget,
 } from './FormWidgets';
+import { GridObjectFieldTemplate } from './GridObjectFieldTemplate';
 import { ModSelect, ProfileSelector, SFXSelect, SQSelect } from './CharacterWidgets';
 import { useAppSelector } from '../store/hooks';
 import type { Character } from '../types/character';
@@ -39,7 +42,7 @@ export function CharacterEditor({
   }, [onChange]);
 
   if (!character)
-    return <div className="paper characterEditor"><div style={{ margin: 20 }}><ProfileSelector /></div></div>;
+    return <div className="paper characterEditor"><Container fluid className="p-3"><ProfileSelector /></Container></div>;
 
   const card = character.__card.toLowerCase();
   const schemaKey = Object.keys(SCHEMAS).find(k => k.includes(card + '-schema')) || '';
@@ -62,10 +65,11 @@ export function CharacterEditor({
 
   return (
     <div className="paper characterEditor">
-      <div style={{ margin: 20 }}>
+      <Container fluid className="p-3">
         <Form
           schema={schema}
           validator={validator}
+          templates={{ ObjectFieldTemplate: GridObjectFieldTemplate }}
           {...{
             onChange: handleChange,
             onSubmit: log("submitted"),
@@ -78,9 +82,9 @@ export function CharacterEditor({
             fields,
           } as any}
         >
-          <Button variant="danger" type="submit">Validate</Button>
+          <Button variant="primary" type="submit"><i className="bi bi-check2" /> Validate</Button>
         </Form>
-      </div>
+      </Container>
     </div>
   );
 }

@@ -1,11 +1,6 @@
 import React, { useState, useCallback } from 'react';
-import DescriptionField from "@rjsf/core/lib/components/templates/DescriptionField";
-import TextareaWidget from "@rjsf/core/lib/components/widgets/TextareaWidget";
-import FileWidget from "@rjsf/core/lib/components/widgets/FileWidget";
-import ObjectField from "@rjsf/core/lib/components/fields/ObjectField";
-import ArrayField from "@rjsf/core/lib/components/fields/ArrayField";
 
-import { Button, ButtonGroup, ButtonToolbar, ToggleButton, ToggleButtonGroup } from "react-bootstrap";
+import { Accordion, Button, ButtonGroup, ButtonToolbar, Form, ToggleButton, ToggleButtonGroup } from "react-bootstrap";
 import { blobToDataURI, insertAtCaret, parseDataUri, sendAsFile } from '../lib/helpers';
 import format from 'string-template';
 
@@ -79,6 +74,7 @@ const baseurl = () => window.location.protocol + "//" + window.location.hostname
 
 export function ToolTextareaWidget(props: WidgetProps) {
   const options = props.options as Record<string, unknown> || {};
+  const TextareaWidget = (props as any).registry.widgets.TextareaWidget as React.ComponentType<Record<string, unknown>>;
   return (
     <div>
       {parseTextTools(options.textTools as Record<string, string[]>, { ...props })}
@@ -148,6 +144,7 @@ export function PictureWidget(props: WidgetProps) {
   const { name: parsedName, data, mime } = parseDataUri(props.value as string);
   const currentFileName = typeof parsedName === 'string' ? parsedName : 'image';
   const fileprops = { ...props, onChange: uploadHandler };
+  const FileWidget = (props as any).registry.widgets.FileWidget as React.ComponentType<Record<string, unknown>>;
 
   return (
     <div className="pictureWidget">
@@ -156,10 +153,10 @@ export function PictureWidget(props: WidgetProps) {
       <ReactCrop src={props.value as string || ""} crop={crop}
         onChange={(c: { aspect?: number }, pc: { x: number; y: number; width: number; height: number }) => cropHandler(c, pc, fileName)} />
       <br />
-      <Button onClick={updateHandler} size="sm" variant="danger" disabled={!!!props.value}> Crop</Button>
-      <Button onClick={() => { sendAsFile(decodeURIComponent(currentFileName), data as BlobPart, mime as string); }} size="sm" variant="info" disabled={!!!props.value}> Download</Button>
-      <Button onClick={bkgRemovalHandler} size="sm" variant="success" disabled={progress || !!!props.value}> Remove background {progress ? '' : ''}</Button>
-      <Button onClick={removeHandler} size="sm" variant="warning" disabled={!!!props.value}> Remove</Button>
+      <Button onClick={updateHandler} size="sm" variant="danger" disabled={!!!props.value}><i className="bi bi-crop" /> Crop</Button>
+      <Button onClick={() => { sendAsFile(decodeURIComponent(currentFileName), data as BlobPart, mime as string); }} size="sm" variant="secondary" disabled={!!!props.value}><i className="bi bi-download" /> Download</Button>
+      <Button onClick={bkgRemovalHandler} size="sm" variant="secondary" disabled={progress || !!!props.value}><i className="bi bi-eraser-fill" /> Remove background {progress ? '' : ''}</Button>
+      <Button onClick={removeHandler} size="sm" variant="danger" disabled={!!!props.value}><i className="bi bi-trash" /> Remove</Button>
       <hr />
       <FileWidget {...(fileprops as any)} />
     </div>
@@ -214,6 +211,7 @@ export function IconCheckboxes(props: WidgetProps) {
 
 export function ToolArrayField(children: React.ReactElement[]) {
   return (props: WidgetProps) => {
+    const ArrayField = (props as any).registry.fields.ArrayField as React.ComponentType<Record<string, unknown>>;
     return (
       <div>
         <ArrayField {...(props as any)} />
@@ -232,11 +230,16 @@ export const CollapseObjectField = function (props: {
     (((props.uiSchema || {})['ui:options'] as Record<string, unknown> || {})['template'] as string) || "",
     props.formData || {}
   );
+  const ObjectField = (props as any).registry.fields.ObjectField as React.ComponentType<Record<string, unknown>>;
   return (
-    <details>
-      <summary>{str}</summary>
-      <ObjectField {...(props as any)} />
-    </details>
+    <Accordion flush defaultActiveKey="0">
+      <Accordion.Item eventKey="0">
+        <Accordion.Header>{str}</Accordion.Header>
+        <Accordion.Body>
+          <ObjectField {...(props as any)} />
+        </Accordion.Body>
+      </Accordion.Item>
+    </Accordion>
   );
 };
 
@@ -251,6 +254,7 @@ export function ObjectSelectField(props: {
 }) {
   const [value, setValue] = useState(props.formData);
   const options = props.schema?.enum || [];
+  const DescriptionFieldTemplate = (props as any).registry.templates.DescriptionFieldTemplate as React.ComponentType<Record<string, unknown>>;
 
   const onChange = useCallback((e: React.ChangeEvent<HTMLSelectElement>) => {
     const v = JSON.parse(e.target.value) as Record<string, unknown>;
@@ -259,11 +263,11 @@ export function ObjectSelectField(props: {
   }, [props.onChange]);
 
   const widget = (
-    <select onChange={onChange} className="form-control" id={props.idSchema?.$id} value={JSON.stringify(value)}>
+    <Form.Select onChange={onChange} id={props.idSchema?.$id} value={JSON.stringify(value)}>
       {options.map((option, i) => {
         return <option key={i} value={JSON.stringify(option)}>{Object.keys(option)[0]}</option>;
       })}
-    </select>
+    </Form.Select>
   );
 
   return (
@@ -274,11 +278,11 @@ export function ObjectSelectField(props: {
         </label>
       )}
       {props.description && (
-        <DescriptionField
+        <DescriptionFieldTemplate
           {...{
             id: `${props.idSchema?.$id}__description`,
             description: (props.schema?.description || '') as string,
-            formContext: props.formContext,
+            registry: (props as any).registry,
           } as any}
         />
       )}

@@ -97,7 +97,7 @@ function TraitSelect({ placeholder = "Select item to add", loader, widget, group
             );
           })}
         </Form.Select>
-        <InputGroup.Text><Button variant="success" onClick={handleClick}>Add</Button></InputGroup.Text>
+        <InputGroup.Text><Button variant="primary" onClick={handleClick}><i className="bi bi-plus-lg" /> Add</Button></InputGroup.Text>
       </InputGroup>
     </Form.Group>
   );
@@ -198,7 +198,7 @@ export function MiniCard({ character, onClick }: { character: [string, Character
     <dl className="miniCard">
       <dt>
         {item.name} {item.ratings ? `(${item.ratings})` : ''} {item.__card ? '' : <Badge bg="warning">Incomplete</Badge>}
-        <Button variant="primary" size="sm" onClick={onClick}>+</Button>
+        <Button variant="primary" size="sm" onClick={onClick} aria-label={`Add ${item.name}`} title={`Add ${item.name}`}><i className="bi bi-plus-lg" /></Button>
       </dt>
       <dd><Marked md={item.description as string} /></dd>
     </dl>

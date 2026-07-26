@@ -1,6 +1,14 @@
 {
     "ui:options":  {
-        "expandable": false
+        "expandable": false,
+        "grid": {
+            "name": 6,
+            "profile": 6,
+            "role": 6,
+            "type": 6,
+            "health": 6,
+            "ratings": 6
+        }
     },
     "ui:order": [
         "name",
