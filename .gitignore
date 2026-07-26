@@ -25,3 +25,8 @@ yarn-error.log*
 
 .idea
 /.codegraph/daemon.pid
+
+# playwright
+/test-results
+/playwright-report
+/playwright/.cache
