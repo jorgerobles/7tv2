@@ -7,6 +7,7 @@ import { render } from '@testing-library/react';
 vi.mock('@rjsf/react-bootstrap', () => ({
   Form: ({ children }: { children?: React.ReactNode }) =>
     React.createElement('div', { 'data-testid': 'rjsf-form' }, children),
+  Templates: { ObjectFieldTemplate: () => null },
 }));
 vi.mock('../FormWidgets', () => ({
   CollapseObjectField: () => null,
