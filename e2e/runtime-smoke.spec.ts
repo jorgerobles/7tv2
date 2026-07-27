@@ -58,6 +58,67 @@ for (const { item } of CARD_TYPES) {
   });
 }
 
+// Helper: create a new card of the given type via the New dropdown.
+async function createCard(page: Page, item: string) {
+  await page.getByRole('button', { name: 'New' }).click();
+  await page.locator('.dropdown-item').filter({ hasText: new RegExp(`^${item}$`) }).click();
+  await expect(page.locator('.characterEditor form')).toBeVisible({ timeout: 10_000 });
+}
+
+// Helper: drive a TraitSelect (SFX/SQ/Mod) "select option + click Add" flow.
+// Resolves the Add button from the select's closest .input-group so we hit the right picker.
+async function addTraitViaSelect(page: Page, placeholder: RegExp) {
+  const select = page.locator('.characterEditor select').filter({ hasText: placeholder }).first();
+  await select.selectOption({ index: 1 });
+  const addButton = await select.evaluateHandle(
+    (el) => (el.closest('.input-group') as HTMLElement | null)?.querySelector('button') || null
+  );
+  const btn = addButton.asElement();
+  expect(btn, `Add button for ${placeholder} not found`).not.toBeNull();
+  await btn!.click();
+}
+
+test('create + add SFX trait renders the array item (no runtime errors)', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.paper.characterEditor')).toBeVisible({ timeout: 15_000 });
+  await createCard(page, 'Character');
+
+  await addTraitViaSelect(page, /Select SFX to add/);
+
+  // The item must render. RJSF v6 emits per-field ids like `root_special_effects_0_name`
+  // (no bare `_0` container), so assert on the rendered name input.
+  await expect(page.locator('#root_special_effects_0_name')).toBeVisible({ timeout: 5_000 });
+
+  // The item's collapseObjectField renders an Accordion header from the `{name} ({cost})`
+  // template — assert it shows a non-empty name followed by a (cost) paren.
+  const header = page.locator('.accordion-header .accordion-button').first();
+  await expect(header).toContainText(/\S.*\(\d+\)/);
+});
+
+test('create + add Star Quality trait renders the array item (no runtime errors)', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.paper.characterEditor')).toBeVisible({ timeout: 15_000 });
+  await createCard(page, 'Character');
+
+  await addTraitViaSelect(page, /Select Star quality to add/);
+
+  await expect(page.locator('#root_star_quality_0_name')).toBeVisible({ timeout: 5_000 });
+});
+
+test('create + add Mod via native add renders the array item (no runtime errors)', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.paper.characterEditor')).toBeVisible({ timeout: 15_000 });
+  // Mods only appear on Extended Vehicle (vehicle_large).
+  await createCard(page, 'Extended Vehicle');
+
+  // mods.yaml is currently fully commented out, so the Mod TraitSelect has no options.
+  // Exercise the modArrayField (ToolArrayField) wrapper via the default ArrayField's native
+  // Add button instead — this still proves the wrapper renders items through SchemaField.
+  await page.locator('#root_mods__add').first().click();
+
+  await expect(page.locator('#root_mods_0_name')).toBeVisible({ timeout: 5_000 });
+});
+
 // Self-test: prove the gate actually catches a forced runtime error.
 // If this test ever passes cleanly, the gate is broken (the listeners aren't wired).
 test('gate self-test: a forced uncaught error trips the afterEach assertion', async ({ page }) => {

@@ -54,7 +54,7 @@ const textToolsWidgets: Record<string, (options: string[], widget: { id: string;
       return (
         <ButtonGroup size="sm">
           {options.map((text, i) => {
-            return <Button variant="info" key={i} onClick={() => insert(text)}>{text}</Button>;
+            return <Button variant="secondary" key={i} onClick={() => insert(text)}>{text}</Button>;
           })}
         </ButtonGroup>
       );
@@ -210,11 +210,17 @@ export function IconCheckboxes(props: WidgetProps) {
 }
 
 export function ToolArrayField(children: React.ReactElement[]) {
+  // RJSF v6: embedding <registry.fields.ArrayField {...props}/> directly inside a custom
+  // field does not render items (the ArrayField's internal KeyedFormData sync breaks when
+  // nested). Render via SchemaField with `ui:field` stripped so the default ArrayField runs
+  // at the right level, and inject the trait-select children alongside it.
   return (props: WidgetProps) => {
-    const ArrayField = (props as any).registry.fields.ArrayField as React.ComponentType<Record<string, unknown>>;
+    const SchemaField = (props as any).registry.fields.SchemaField as React.ComponentType<Record<string, unknown>>;
+    const innerUiSchema = { ...(props as any).uiSchema } as Record<string, unknown>;
+    delete innerUiSchema['ui:field'];
     return (
       <div>
-        <ArrayField {...(props as any)} />
+        <SchemaField {...(props as any)} uiSchema={innerUiSchema} />
         {children.map((c, i) => React.cloneElement(c, { key: i, widget: props } as Record<string, unknown>))}
       </div>
     );

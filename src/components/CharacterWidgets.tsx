@@ -11,7 +11,11 @@ import modsUrl from '../data/mods.yaml?url';
 
 interface Widget {
   formData: Record<string, unknown>[];
-  onChange: (value: Record<string, unknown>[], options?: { validate?: boolean }) => void;
+  // RJSF v6 field onChange: (newValue, path, errorSchema?, id?). `path` is the field's own
+  // path array (e.g. ['special_effects']); omitting it makes the Form treat the change as
+  // root-level and replace the entire formData with `newValue`.
+  onChange: (value: Record<string, unknown>[], path?: string[], errorSchema?: unknown, id?: string) => void;
+  fieldPathId: { id: string; path: string[] };
   formContext?: Record<string, unknown>;
   [key: string]: unknown;
 }
@@ -73,7 +77,11 @@ function TraitSelect({ placeholder = "Select item to add", loader, widget, group
   const handleClick = useCallback(() => {
     if (!value) return;
     const formData = widget.formData;
-    widget.onChange([...formData, value], { validate: false });
+    // RJSF v6 field onChange signature is (newValue, path, errorSchema?, id?). If `path` is
+    // omitted, `processPendingChange` treats the change as root-level and replaces the ENTIRE
+    // form data with `newValue` (the array) — collapsing the character. Pass the field's own
+    // path so the value is set at `special_effects` (etc.) instead.
+    widget.onChange([...formData, value], widget.fieldPathId.path);
   }, [value, widget]);
 
   return (

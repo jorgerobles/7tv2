@@ -76,6 +76,8 @@ export function CharacterEditor({
             onError: log("errors"),
             uiSchema,
             liveValidate: true,
+            omitExtraData: false,
+            liveOmit: false,
             formData: character,
             formContext: character,
             widgets,

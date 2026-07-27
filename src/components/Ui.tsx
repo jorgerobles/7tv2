@@ -104,16 +104,16 @@ export function Toolbar() {
           accept=".yaml"
           onChange={(e) => loadCharacter(e, (file) => dispatch(characterLoad(file as Character)))}
         >
-          <Button size="sm" variant="success" style={{ width: '100%' }}> Load .Yaml</Button>
+          <Button size="sm" variant="primary" style={{ width: '100%' }}> Load .Yaml</Button>
         </FileField>
 
-        <Button size="sm" onClick={() => downloadCharacters(cast as Character[])} variant="warning" style={{ width: '100%' }}> Download as .Yaml</Button>
-        <Button size="sm" onClick={() => downloadCharactersAsImages(cast as Character[])} variant="danger" style={{ width: '100%' }}> Download as Single Images</Button>
-        <Button size="sm" onClick={downloadPdf} variant="danger" style={{ width: '100%' }}> Download as PDF {status}</Button>
+        <Button size="sm" onClick={() => downloadCharacters(cast as Character[])} variant="secondary" style={{ width: '100%' }}> Download as .Yaml</Button>
+        <Button size="sm" onClick={() => downloadCharactersAsImages(cast as Character[])} variant="secondary" style={{ width: '100%' }}> Download as Single Images</Button>
+        <Button size="sm" onClick={downloadPdf} variant="secondary" style={{ width: '100%' }}> Download as PDF {status}</Button>
         <Button
           size="sm"
           onClick={() => { if (window.confirm('Are you sure? This will wipe all the current cards! It is a bloody nuke!')) dispatch(castClear()); }}
-          variant="info"
+          variant="danger"
           style={{ width: '100%' }}
         > Reset all</Button>
       </div>
@@ -144,7 +144,7 @@ export function Rescue() {
 
   return (
     <div className="ui paper">
-      <DropdownButton variant="primary" size="sm" title="Debug" id="debug_dropdown" drop="up">
+      <DropdownButton variant="secondary" size="sm" title="Debug" id="debug_dropdown" drop="up">
         <Dropdown.Item eventKey="1" onClick={() => downloadSnapshot(state as Record<string, unknown>)}>Download data snapshot</Dropdown.Item>
       </DropdownButton>
     </div>
