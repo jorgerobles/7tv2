@@ -107,9 +107,9 @@ export function Toolbar() {
           <Button size="sm" variant="primary" style={{ width: '100%' }}> Load .Yaml</Button>
         </FileField>
 
-        <Button size="sm" onClick={() => downloadCharacters(cast as Character[])} variant="secondary" style={{ width: '100%' }}> Download as .Yaml</Button>
-        <Button size="sm" onClick={() => downloadCharactersAsImages(cast as Character[])} variant="secondary" style={{ width: '100%' }}> Download as Single Images</Button>
-        <Button size="sm" onClick={downloadPdf} variant="secondary" style={{ width: '100%' }}> Download as PDF {status}</Button>
+        <Button size="sm" onClick={() => downloadCharacters(cast as Character[])} variant="primary" style={{ width: '100%' }}> Download as .Yaml</Button>
+        <Button size="sm" onClick={() => downloadCharactersAsImages(cast as Character[])} variant="primary" style={{ width: '100%' }}> Download as Single Images</Button>
+        <Button size="sm" onClick={downloadPdf} variant="primary" style={{ width: '100%' }}> Download as PDF {status}</Button>
         <Button
           size="sm"
           onClick={() => { if (window.confirm('Are you sure? This will wipe all the current cards! It is a bloody nuke!')) dispatch(castClear()); }}

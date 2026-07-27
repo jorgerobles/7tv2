@@ -14,6 +14,7 @@ import {
   ToolTextareaWidget,
 } from './FormWidgets';
 import { GridObjectFieldTemplate } from './GridObjectFieldTemplate';
+import { ArrayFieldTemplate } from './ArrayFieldTemplate';
 import { ModSelect, ProfileSelector, SFXSelect, SQSelect } from './CharacterWidgets';
 import { useAppSelector } from '../store/hooks';
 import type { Character } from '../types/character';
@@ -69,7 +70,7 @@ export function CharacterEditor({
         <Form
           schema={schema}
           validator={validator}
-          templates={{ ObjectFieldTemplate: GridObjectFieldTemplate }}
+          templates={{ ObjectFieldTemplate: GridObjectFieldTemplate, ArrayFieldTemplate }}
           {...{
             onChange: handleChange,
             onSubmit: log("submitted"),
