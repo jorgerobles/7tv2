@@ -33,7 +33,7 @@ export function Card({ character }: { character: Character }) {
         <CardBack character={character} />
       </div>
       <div className="ui paper" style={{ position: "absolute", right: 0 }}>
-        <DropdownButton size="sm" title="" variant="secondary" id={"ddb-" + id}>
+        <DropdownButton size="sm" title="" variant="warning" id={"ddb-" + id}>
           <Dropdown.Item eventKey="1" onClick={() => dispatch(characterRemove({ id }))}>Remove</Dropdown.Item>
           <Dropdown.Item eventKey="2" onClick={() => downloadSingleCharacter(character)}>Download</Dropdown.Item>
           <Dropdown.Item eventKey="3" onClick={() => sendAsImage(id, "7TV_cast-" + slug(character.name || character.id) + ".png")}>Download as Single Image</Dropdown.Item>

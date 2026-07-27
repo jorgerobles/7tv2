@@ -1,6 +1,6 @@
 import React, { useCallback } from 'react';
-// Button variant policy (fase-6 design-system): primary = affirmative/submit, secondary = neutral,
-// danger = destructive (crop, remove, clear). Avoid info/success/warning unless semantically meaningful.
+// Button variant policy (fase-6): preserved original semantic colors from master —
+// success=load/add, warning=download/reset, danger=crop, info=text-tools/pic-download, primary=new/debug.
 import { Button, Container } from 'react-bootstrap';
 import { Form } from '@rjsf/react-bootstrap';
 import validator from '@rjsf/validator-ajv8';

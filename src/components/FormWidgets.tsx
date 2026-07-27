@@ -54,7 +54,7 @@ const textToolsWidgets: Record<string, (options: string[], widget: { id: string;
       return (
         <ButtonGroup size="sm">
           {options.map((text, i) => {
-            return <Button variant="secondary" key={i} onClick={() => insert(text)}>{text}</Button>;
+            return <Button variant="info" key={i} onClick={() => insert(text)}>{text}</Button>;
           })}
         </ButtonGroup>
       );
@@ -154,9 +154,9 @@ export function PictureWidget(props: WidgetProps) {
         onChange={(c: { aspect?: number }, pc: { x: number; y: number; width: number; height: number }) => cropHandler(c, pc, fileName)} />
       <br />
       <Button onClick={updateHandler} size="sm" variant="danger" disabled={!!!props.value}><i className="bi bi-crop" /> Crop</Button>
-      <Button onClick={() => { sendAsFile(decodeURIComponent(currentFileName), data as BlobPart, mime as string); }} size="sm" variant="secondary" disabled={!!!props.value}><i className="bi bi-download" /> Download</Button>
-      <Button onClick={bkgRemovalHandler} size="sm" variant="secondary" disabled={progress || !!!props.value}><i className="bi bi-eraser-fill" /> Remove background {progress ? '' : ''}</Button>
-      <Button onClick={removeHandler} size="sm" variant="danger" disabled={!!!props.value}><i className="bi bi-trash" /> Remove</Button>
+      <Button onClick={() => { sendAsFile(decodeURIComponent(currentFileName), data as BlobPart, mime as string); }} size="sm" variant="info" disabled={!!!props.value}><i className="bi bi-download" /> Download</Button>
+      <Button onClick={bkgRemovalHandler} size="sm" variant="success" disabled={progress || !!!props.value}><i className="bi bi-eraser-fill" /> Remove background {progress ? '' : ''}</Button>
+      <Button onClick={removeHandler} size="sm" variant="warning" disabled={!!!props.value}><i className="bi bi-trash" /> Remove</Button>
       <hr />
       <FileWidget {...(fileprops as any)} />
     </div>

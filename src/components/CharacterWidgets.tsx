@@ -105,7 +105,7 @@ function TraitSelect({ placeholder = "Select item to add", loader, widget, group
             );
           })}
         </Form.Select>
-        <Button variant="primary" onClick={handleClick}><i className="bi bi-plus-lg" /> Add</Button>
+        <Button variant="success" onClick={handleClick}><i className="bi bi-plus-lg" /> Add</Button>
       </InputGroup>
     </Form.Group>
   );
