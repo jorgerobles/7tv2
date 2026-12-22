@@ -1,7 +1,45 @@
-import { useState, useRef, useEffect, useCallback, type ElementType } from 'react';
+import { useRef, useState, useCallback, type ChangeEvent, type CSSProperties, type ReactNode } from 'react';
 import { marked } from 'marked';
 import DOMPurify from 'dompurify';
-import { Button, Dropdown, DropdownButton, Collapse } from 'react-bootstrap';
+import {
+  Bug,
+  Check,
+  ChevronDown,
+  Download,
+  FileImage,
+  FileText,
+  FileUp,
+  HelpCircle,
+  Palette,
+  Plus,
+  Trash2,
+  type LucideIcon,
+} from 'lucide-react';
+import { cn } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
+import { SIDEBAR_THEMES, isSidebarTheme, type SidebarTheme } from '@/lib/sidebarThemes';
 import { sendAsFile } from '../lib/helpers';
 import { useAppDispatch, useAppSelector } from '../store/hooks';
 import { characterNew, characterLoad, castClear } from '../store';
@@ -16,50 +54,37 @@ export function FileField({
   onChange,
   children,
 }: {
-  style?: React.CSSProperties;
+  style?: CSSProperties;
   accept?: string;
-  onChange: (e: React.ChangeEvent<HTMLInputElement>, modifiers: { ctrl: boolean; shift: boolean; meta: boolean }) => void;
-  children: React.ReactNode;
+  onChange: (e: ChangeEvent<HTMLInputElement>, modifiers: { ctrl: boolean; shift: boolean; meta: boolean }) => void;
+  children: ReactNode;
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
-  const clickerRef = useRef<HTMLSpanElement>(null);
 
-  const handleClick = useCallback((ce: MouseEvent) => {
-    ce.preventDefault();
-    if (!inputRef.current) return;
-    const input = inputRef.current;
-
-    if ((input as unknown as { __changeHandler?: (e: Event) => void }).__changeHandler)
-      input.removeEventListener('change', (input as unknown as { __changeHandler?: (e: Event) => void }).__changeHandler!);
-
-    input.value = "";
-    const handler = (e: Event) => {
-      e.preventDefault();
-      onChange(e as unknown as React.ChangeEvent<HTMLInputElement>, { ctrl: ce.ctrlKey, shift: ce.shiftKey, meta: ce.metaKey });
-    };
-    (input as unknown as { __changeHandler: (e: Event) => void }).__changeHandler = handler;
-    input.addEventListener('change', handler);
-    input.click();
-  }, [onChange]);
-
-  useEffect(() => {
-    const el = clickerRef.current;
-    if (!el) return;
-    el.addEventListener('click', handleClick);
-    return () => el.removeEventListener('click', handleClick);
-  }, [handleClick]);
+  const handleClick = useCallback(
+    (event: React.MouseEvent<HTMLSpanElement>) => {
+      event.preventDefault();
+      const input = inputRef.current;
+      if (!input) return;
+      input.value = '';
+      const modifiers = { ctrl: event.ctrlKey, shift: event.shiftKey, meta: event.metaKey };
+      input.onchange = (e) => onChange(e as unknown as ChangeEvent<HTMLInputElement>, modifiers);
+      input.click();
+    },
+    [onChange],
+  );
 
   return (
-    <span style={style}>
-      <span ref={clickerRef}>{children}</span>
-      <input type="file" ref={inputRef} multiple style={{ display: "none" }} accept={accept} />
+    <span style={style} onClick={handleClick} role="presentation">
+      {children}
+      <input type="file" ref={inputRef} multiple hidden accept={accept} />
     </span>
   );
 }
 
 export const Marked = ({
-  md = "",
-  Component = "span",
+  md = '',
+  Component = 'span',
   Options = {},
   ...rest
 }: {
@@ -68,54 +93,184 @@ export const Marked = ({
   Options?: { inline?: boolean };
   [key: string]: unknown;
 }) => {
-  const html = Options?.inline ? marked.parseInline(md, Options as unknown as Record<string, unknown>) : marked.parse(md, Options as unknown as Record<string, unknown>);
+  const html = Options?.inline
+    ? marked.parseInline(md, Options as unknown as Record<string, unknown>)
+    : marked.parse(md, Options as unknown as Record<string, unknown>);
   const content = Options?.inline
     ? (html as string).replace(/^<p>/gi, '').replace(/<\/p>[\r\n]*$/gi, '').replace(/[\r\n]/gi, '')
     : (html as string);
-  const Element = Component as unknown as ElementType;
+  const Element = Component as unknown as 'span';
   return <Element {...rest} dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(content) }} />;
 };
 
+const CARD_TYPES = [
+  { key: undefined, label: 'Character' },
+  { key: 'vehicle', label: 'Vehicle' },
+  { key: 'vehicle_large', label: 'Extended Vehicle' },
+  { key: 'unit', label: 'Unit' },
+  { key: 'gadget_small', label: 'Gadget' },
+] as const;
+
+function ToolbarAction({
+  icon: Icon,
+  label,
+  onClick,
+  className,
+}: {
+  icon: LucideIcon;
+  label: string;
+  onClick: () => void;
+  className?: string;
+}) {
+  return (
+    <Button
+      type="button"
+      variant="outline"
+      size="sm"
+      onClick={onClick}
+      className={cn('w-full justify-start gap-2', className)}
+    >
+      <Icon aria-hidden="true" className="size-4" />
+      {label}
+    </Button>
+  );
+}
+
+export function SidebarThemeMenu({
+  value,
+  onChange,
+}: {
+  value: SidebarTheme;
+  onChange?: (theme: SidebarTheme) => void;
+}) {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button type="button" size="icon" variant="ghost" className="size-7" aria-label="Sidebar theme">
+          <Palette aria-hidden="true" className="size-3.5" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" side="top" className="w-44">
+        <DropdownMenuLabel>Sidebar theme</DropdownMenuLabel>
+        {SIDEBAR_THEMES.map((theme) => (
+          <DropdownMenuItem key={theme.id} onSelect={() => onChange?.(theme.id)}>
+            <Check
+              aria-hidden="true"
+              className={cn('size-4', value === theme.id ? 'opacity-100' : 'opacity-0')}
+            />
+            {theme.label}
+          </DropdownMenuItem>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
 export function Toolbar() {
   const dispatch = useAppDispatch();
-  const cast = useAppSelector((state) => (state as unknown as Record<string, { cast: Character[] }>).character?.cast || (state as unknown as Record<string, Character[]>).cast || []);
+  const cast = useAppSelector(
+    (state) =>
+      (state as unknown as Record<string, { cast: Character[] }>).character?.cast ||
+      (state as unknown as Record<string, Character[]>).cast ||
+      [],
+  );
   const [status, setStatus] = useState<string | null>(null);
 
   const downloadPdf = useCallback(() => {
-    downloadCharactersAsPDF(cast as Character[], undefined, (s) => setStatus(s ? "(" + s + ")" : ''));
+    downloadCharactersAsPDF(cast as Character[], undefined, (s) => setStatus(s ? '(' + s + ')' : ''));
   }, [cast]);
 
   return (
-    <div className="ui paper editorToolBar">
-      <h2 className="din" style={{ textAlign: "center", marginBottom: 0 }}>7TV Studios</h2>
-      <h5 className="din" style={{ textAlign: "center", marginTop: 0 }}> casting agency</h5>
-      <div style={{ margin: 5 }}>
-        <DropdownButton variant="primary" size="sm" title="New" id="new_model">
-          <Dropdown.Item eventKey="1" onClick={() => dispatch(characterNew())}>Character</Dropdown.Item>
-          <Dropdown.Item eventKey="2" onClick={() => dispatch(characterNew({ __card: 'vehicle' }))}>Vehicle</Dropdown.Item>
-          <Dropdown.Item eventKey="3" onClick={() => dispatch(characterNew({ __card: 'vehicle_large' }))}>Extended Vehicle</Dropdown.Item>
-          <Dropdown.Item eventKey="4" onClick={() => dispatch(characterNew({ __card: 'unit' }))}>Unit</Dropdown.Item>
-          <Dropdown.Divider />
-          <Dropdown.Item eventKey="5" onClick={() => dispatch(characterNew({ __card: 'gadget_small' }))}>Gadget</Dropdown.Item>
-        </DropdownButton>
+    <div className="ui paper editorToolBar flex flex-col gap-1 p-2">
+      <h2 className="din m-0 text-center text-3xl leading-tight">7TV Studios</h2>
+      <p className="din m-0 mb-1 text-center text-sm text-muted-foreground">casting agency</p>
+
+      <div className="flex flex-col gap-1 rounded-md border border-border bg-muted/30 p-1.5">
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button type="button" size="sm" className="w-full justify-start gap-2">
+              <Plus aria-hidden="true" className="size-4" />
+              New
+              <ChevronDown aria-hidden="true" className="ml-auto size-4" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="start" className="w-56">
+            <DropdownMenuLabel>Cards</DropdownMenuLabel>
+            {CARD_TYPES.map(({ key, label }) => (
+              <DropdownMenuItem
+                key={label}
+                onSelect={() => dispatch(characterNew(key ? { __card: key as never } : undefined))}
+              >
+                {label}
+              </DropdownMenuItem>
+            ))}
+            <DropdownMenuSeparator />
+            <DropdownMenuItem disabled>
+              <FileUp aria-hidden="true" className="size-4" />
+              Load a .yaml file below
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
 
         <FileField
-          style={{ display: "block", margin: "5px 0 5px 0" }}
+          style={{ display: 'block' }}
           accept=".yaml"
           onChange={(e) => loadCharacter(e, (file) => dispatch(characterLoad(file as Character)))}
         >
-          <Button size="sm" variant="success" style={{ width: '100%' }}> Load .Yaml</Button>
+          <ToolbarAction icon={FileUp} label="Load YAML" onClick={() => { /* FileField opens the picker */ }} />
         </FileField>
 
-        <Button size="sm" onClick={() => downloadCharacters(cast as Character[])} variant="warning" style={{ width: '100%' }}> Download as .Yaml</Button>
-        <Button size="sm" onClick={() => downloadCharactersAsImages(cast as Character[])} variant="danger" style={{ width: '100%' }}> Download as Single Images</Button>
-        <Button size="sm" onClick={downloadPdf} variant="danger" style={{ width: '100%' }}> Download as PDF {status}</Button>
-        <Button
-          size="sm"
-          onClick={() => { if (window.confirm('Are you sure? This will wipe all the current cards! It is a bloody nuke!')) dispatch(castClear()); }}
-          variant="info"
-          style={{ width: '100%' }}
-        > Reset all</Button>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button type="button" size="sm" variant="secondary" className="w-full justify-start gap-2">
+              <Download aria-hidden="true" className="size-4" />
+              Export
+              <ChevronDown aria-hidden="true" className="ml-auto size-4" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="start" className="w-56">
+            <DropdownMenuItem onSelect={() => downloadCharacters(cast as Character[])}>
+              <FileText aria-hidden="true" className="size-4" />
+              Download as .yaml
+            </DropdownMenuItem>
+            <DropdownMenuItem onSelect={() => downloadCharactersAsImages(cast as Character[])}>
+              <FileImage aria-hidden="true" className="size-4" />
+              Download as single images
+            </DropdownMenuItem>
+            <DropdownMenuItem onSelect={downloadPdf}>
+              <FileText aria-hidden="true" className="size-4" />
+              Download as PDF {status}
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+
+        <AlertDialog>
+          <AlertDialogTrigger asChild>
+            <Button
+              type="button"
+              size="sm"
+              variant="ghost"
+              className="w-full justify-start gap-2 text-destructive hover:bg-destructive/10 hover:text-destructive"
+            >
+              <Trash2 aria-hidden="true" className="size-4" />
+              Reset all
+            </Button>
+          </AlertDialogTrigger>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Clear the whole cast?</AlertDialogTitle>
+              <AlertDialogDescription>
+                This wipes every card in the cast. It is a bloody nuke — there is no way back.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Keep my cast</AlertDialogCancel>
+              <AlertDialogAction onClick={() => dispatch(castClear())} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
+                Reset all
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
       </div>
     </div>
   );
@@ -125,28 +280,60 @@ export function Help() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="ui paper" style={{ margin: 5 }}>
-      <Button size="sm" onClick={() => setOpen(!open)} variant="secondary" style={{ width: '100%' }}>Help</Button>
-      <Collapse in={open}>
-        <div className="help" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(marked.parse(helpContent) as string) }} />
-      </Collapse>
+    <div className="ui paper p-2">
+      <Collapsible open={open} onOpenChange={setOpen}>
+        <CollapsibleTrigger asChild>
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            className="w-full justify-start gap-2"
+            aria-expanded={open}
+          >
+            <HelpCircle aria-hidden="true" className="size-4" />
+            Help
+            <ChevronDown aria-hidden="true" className={cn('ml-auto size-4 transition-transform', open && 'rotate-180')} />
+          </Button>
+        </CollapsibleTrigger>
+        <CollapsibleContent>
+          <div
+            className="help"
+            dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(marked.parse(helpContent) as string) }}
+          />
+        </CollapsibleContent>
+      </Collapsible>
     </div>
   );
 }
 
 function downloadSnapshot(state: Record<string, unknown>) {
   const d = new Date();
-  sendAsFile("7TV-debug-" + d + ".json", JSON.stringify(state), 'application/json');
+  sendAsFile('7TV-debug-' + d + '.json', JSON.stringify(state), 'application/json');
 }
 
 export function Rescue() {
   const state = useAppSelector((s) => s);
+  // Debug is development-only chrome (no user value in a production build).
+  if (!import.meta.env.DEV) return null;
 
   return (
-    <div className="ui paper">
-      <DropdownButton variant="primary" size="sm" title="Debug" id="debug_dropdown" drop="up">
-        <Dropdown.Item eventKey="1" onClick={() => downloadSnapshot(state as Record<string, unknown>)}>Download data snapshot</Dropdown.Item>
-      </DropdownButton>
-    </div>
+    <TooltipProvider delayDuration={200}>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              type="button"
+              size="icon"
+              variant="ghost"
+              className="size-7"
+              aria-label="Debug"
+              onClick={() => downloadSnapshot(state as Record<string, unknown>)}
+            >
+              <Bug aria-hidden="true" className="size-3.5" />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>Download data snapshot</TooltipContent>
+        </Tooltip>
+      </TooltipProvider>
   );
 }
+

@@ -1,4 +1,4 @@
-import { Dropdown, DropdownButton } from 'react-bootstrap';
+import { MoreVertical } from 'lucide-react';
 import slug from 'slug';
 import '../assets/fonts/din-cond/style.css';
 import '../assets/fonts/veneer3/style.css';
@@ -9,6 +9,13 @@ import { characterSelect, characterRemove } from '../store';
 import { downloadSingleCharacter } from '../lib/export-helpers';
 import { CardFront } from './card/CardFront';
 import { CardBack } from './card/CardBack';
+import { Button } from './ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from './ui/dropdown-menu';
 import type { Character } from '../types/character';
 
 export { CardFront } from './card/CardFront';
@@ -32,13 +39,26 @@ export function Card({ character }: { character: Character }) {
         <CardFront character={character} />
         <CardBack character={character} />
       </div>
-      <div className="ui paper" style={{ position: "absolute", right: 0 }}>
-        <DropdownButton size="sm" title="" variant="warning" id={"ddb-" + id}>
-          <Dropdown.Item eventKey="1" onClick={() => dispatch(characterRemove({ id }))}>Remove</Dropdown.Item>
-          <Dropdown.Item eventKey="2" onClick={() => downloadSingleCharacter(character)}>Download</Dropdown.Item>
-          <Dropdown.Item eventKey="3" onClick={() => sendAsImage(id, "7TV_cast-" + slug(character.name || character.id) + ".png")}>Download as Single Image</Dropdown.Item>
-          <Dropdown.Item eventKey="4" onClick={() => sendAsImage(id, "7TV_cast-" + slug(character.name || character.id) + "_{n}.png", { selector: '.cellophan' })}>Download as Separate Images</Dropdown.Item>
-        </DropdownButton>
+      <div className="ui paper" style={{ position: "absolute", right: 0, zIndex: 2 }}>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
+              className="size-8"
+              aria-label="Character actions"
+            >
+              <MoreVertical />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuItem onSelect={() => dispatch(characterRemove({ id }))}>Remove</DropdownMenuItem>
+            <DropdownMenuItem onSelect={() => downloadSingleCharacter(character)}>Download</DropdownMenuItem>
+            <DropdownMenuItem onSelect={() => sendAsImage(id, "7TV_cast-" + slug(character.name || character.id) + ".png")}>Download as Single Image</DropdownMenuItem>
+            <DropdownMenuItem onSelect={() => sendAsImage(id, "7TV_cast-" + slug(character.name || character.id) + "_{n}.png", { selector: '.cellophan' })}>Download as Separate Images</DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
     </div>
   );

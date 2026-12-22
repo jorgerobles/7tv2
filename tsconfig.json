@@ -20,7 +20,7 @@
       "@/*": ["src/*"]
     },
     "ignoreDeprecations": "6.0",
-    "types": ["vitest/globals", "node"]
+    "types": ["vitest/globals", "node", "vite/client"]
   },
   "include": ["src"]
 }

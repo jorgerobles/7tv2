@@ -1,25 +1,41 @@
 {
-
+    "ui:options": {
+        "grid": {
+            "name": 6,
+            "profile": 6,
+            "type": 6,
+            "role": 6,
+            "genres": 6,
+            "__custom": 6,
+            "__theme": 6
+        }
+    },
     "genres": {
         "ui:widget": "checkboxes"
     },
-    "description":{
+    "description": {
         "ui:widget": "toolTextareaWidget",
         "ui:options": {
             "rows": 15,
-            "textTools":{
-                "ToolInsertText":["✪","🅟","❶","🅕","🅢"]
+            "textTools": {
+                "ToolInsertText": [
+                    "✪",
+                    "🅟",
+                    "❶",
+                    "🅕",
+                    "🅢"
+                ]
             }
         }
     },
-    "models":{
-        "items":{
+    "models": {
+        "items": {
             "model": {
-                "ui:widget":"textarea"
+                "ui:widget": "textarea"
             }
         }
     },
-    "photo":{
+    "photo": {
         "ui:widget": "pictureWidget"
     },
     "ui:order": [
@@ -35,18 +51,18 @@
         "__custom",
         "*"
     ],
-   "__custom": {
-        "tint":{
-            "ui:widget":"range"
+    "__custom": {
+        "tint": {
+            "ui:widget": "range"
         },
-        "genres":{
-            "items":{
+        "genres": {
+            "items": {
                 "ui:widget": "pictureWidget"
             }
-        }
+        },
+        "ui:options": {}
     },
-    "additionalProperties":{
-        "ui:widget":"hidden"
+    "additionalProperties": {
+        "ui:widget": "hidden"
     }
-
 }

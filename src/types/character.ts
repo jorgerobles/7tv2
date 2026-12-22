@@ -40,7 +40,10 @@ export interface Character {
   models?: { qty: number; model: string }[];
   __custom?: {
     tint?: number;
+    /** Custom genre icon library (data URIs). */
     genres?: string[];
+    /** Icons from the library currently applied to the card. */
+    activeGenres?: string[];
   };
   customization?: string[];
   [key: string]: unknown;

@@ -2,11 +2,15 @@ import { describe, it, expect, vi } from 'vitest';
 import React from 'react';
 import { render } from '@testing-library/react';
 
+const capturedFormProps = vi.hoisted(() => ({ current: null as Record<string, unknown> | null }));
+
 // Isolate the test to CharacterEditor's own render: mock the heavy form machinery
-// and the custom widgets/fields so only the Form shell + its Validate button render.
-vi.mock('@rjsf/react-bootstrap', () => ({
-  Form: ({ children }: { children?: React.ReactNode }) =>
-    React.createElement('div', { 'data-testid': 'rjsf-form' }, children),
+// and the custom widgets/fields so only the Form shell renders.
+vi.mock('@rjsf/shadcn', () => ({
+  Form: (props: Record<string, unknown> & { children?: React.ReactNode }) => {
+    capturedFormProps.current = props;
+    return React.createElement('div', { 'data-testid': 'rjsf-form' }, props.children);
+  },
   Templates: { ObjectFieldTemplate: () => null },
 }));
 vi.mock('../FormWidgets', () => ({
@@ -16,6 +20,12 @@ vi.mock('../FormWidgets', () => ({
   PictureWidget: () => null,
   ToolArrayField: () => () => null,
   ToolTextareaWidget: () => null,
+}));
+vi.mock('../GridObjectFieldTemplate', () => ({
+  GridObjectFieldTemplate: () => null,
+}));
+vi.mock('../ArrayFieldTemplate', () => ({
+  ArrayFieldTemplate: () => null,
 }));
 vi.mock('../CharacterWidgets', () => ({
   ModSelect: () => null,
@@ -29,17 +39,26 @@ vi.mock('../../store/hooks', () => ({
 
 import { CharacterEditor } from '../CharacterEditor';
 
-describe('fase-6 9.3 — Validate submit button', () => {
-  it('carries the bi-check2 icon and the primary variant', () => {
-    const { getByText } = render(
+describe('fase-7 — the editor has no submit/Validate button', () => {
+  it('renders the form without a submit control (validation is live, nothing to submit)', () => {
+    const { container, queryByRole } = render(
       React.createElement(CharacterEditor, { characterId: 'x' })
     );
-    const button = getByText('Validate').closest('button') as HTMLButtonElement;
-    expect(button).not.toBeNull();
-    expect(button.classList.contains('btn-primary')).toBe(true);
-    const icon = button.querySelector('i');
-    expect(icon).not.toBeNull();
-    expect(icon?.classList.contains('bi')).toBe(true);
-    expect(icon?.classList.contains('bi-check2')).toBe(true);
+    expect(queryByRole('button', { name: /validate/i })).toBeNull();
+    expect(container.querySelector('button[type="submit"]')).toBeNull();
+  });
+});
+
+describe('fase-7 2.4 — section layout and error navigation wiring', () => {
+  it('passes the section grid templates and disables the duplicate theme error list', async () => {
+    render(React.createElement(CharacterEditor, { characterId: 'x' }));
+    const props = capturedFormProps.current;
+    expect(props).not.toBeNull();
+    const templates = props!.templates as Record<string, unknown>;
+    const gridModule = await import('../GridObjectFieldTemplate');
+    const arrayModule = await import('../ArrayFieldTemplate');
+    expect(templates.ObjectFieldTemplate).toBe(gridModule.GridObjectFieldTemplate);
+    expect(templates.ArrayFieldTemplate).toBe(arrayModule.ArrayFieldTemplate);
+    expect(props!.showErrorList).toBe(false);
   });
 });

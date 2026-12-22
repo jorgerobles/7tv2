@@ -49,9 +49,9 @@ for (const { item } of CARD_TYPES) {
 
     // Open the New dropdown and pick the card type. This dispatches characterNew({__card}),
     // the exact flow that threw `require is not defined` before fase-6/B1.
-    // react-bootstrap Dropdown.Item renders as `.dropdown-item` (NOT role="menuitem").
+    // The toolbar is shadcn/Radix now: items are role="menuitem".
     await page.getByRole('button', { name: 'New' }).click();
-    await page.locator('.dropdown-item').filter({ hasText: new RegExp(`^${item}$`) }).click();
+    await page.getByRole('menuitem', { name: item, exact: true }).click();
 
     // Editor form renders for the new character.
     await expect(page.locator('.characterEditor form')).toBeVisible({ timeout: 10_000 });
@@ -61,21 +61,23 @@ for (const { item } of CARD_TYPES) {
 // Helper: create a new card of the given type via the New dropdown.
 async function createCard(page: Page, item: string) {
   await page.getByRole('button', { name: 'New' }).click();
-  await page.locator('.dropdown-item').filter({ hasText: new RegExp(`^${item}$`) }).click();
+  await page.getByRole('menuitem', { name: item, exact: true }).click();
   await expect(page.locator('.characterEditor form')).toBeVisible({ timeout: 10_000 });
 }
 
 // Helper: drive a TraitSelect (SFX/SQ/Mod) "select option + click Add" flow.
-// Resolves the Add button from the select's closest .input-group so we hit the right picker.
+// Drives the shadcn trait picker (Radix Select + Add button) for SFX/SQ/Mod arrays.
 async function addTraitViaSelect(page: Page, placeholder: RegExp) {
-  const select = page.locator('.characterEditor select').filter({ hasText: placeholder }).first();
-  await select.selectOption({ index: 1 });
-  const addButton = await select.evaluateHandle(
-    (el) => (el.closest('.input-group') as HTMLElement | null)?.querySelector('button') || null
-  );
-  const btn = addButton.asElement();
-  expect(btn, `Add button for ${placeholder} not found`).not.toBeNull();
-  await btn!.click();
+  // Sections are collapsible: traits live under the "Traits" section.
+  const traitsSection = page.locator('[data-section-trigger="traits"]');
+  if (await traitsSection.count()) {
+    const expanded = await traitsSection.getAttribute('data-state');
+    if (expanded !== 'open') await traitsSection.click();
+  }
+  const picker = page.locator('[data-testid="trait-select"]').filter({ has: page.getByLabel(placeholder) }).first();
+  await picker.getByRole('combobox').click();
+  await page.getByRole('option').first().click();
+  await picker.getByRole('button', { name: /Add/ }).click();
 }
 
 test('create + add SFX trait renders the array item (no runtime errors)', async ({ page }) => {
@@ -89,10 +91,10 @@ test('create + add SFX trait renders the array item (no runtime errors)', async 
   // (no bare `_0` container), so assert on the rendered name input.
   await expect(page.locator('#root_special_effects_0_name')).toBeVisible({ timeout: 5_000 });
 
-  // The item's collapseObjectField renders an Accordion header from the `{name} ({cost})`
+  // The item's collapseObjectField renders a shadcn accordion trigger from the `{name} ({cost})`
   // template — assert it shows a non-empty name followed by a (cost) paren.
-  const header = page.locator('.accordion-header .accordion-button').first();
-  await expect(header).toContainText(/\S.*\(\d+\)/);
+  const header = page.locator('[data-field="special_effects"] [data-testid="trait-summary"]').first();
+  await expect(header).toHaveText(/\S.*\(\d+\)/);
 });
 
 test('create + add Star Quality trait renders the array item (no runtime errors)', async ({ page }) => {
@@ -110,6 +112,10 @@ test('create + add Mod via native add renders the array item (no runtime errors)
   await expect(page.locator('.paper.characterEditor')).toBeVisible({ timeout: 15_000 });
   // Mods only appear on Extended Vehicle (vehicle_large).
   await createCard(page, 'Extended Vehicle');
+
+  // Sections are collapsible: Mods sits under the Traits section.
+  const traitsSection = page.locator('[data-section-trigger="traits"]');
+  if ((await traitsSection.getAttribute('data-state')) !== 'open') await traitsSection.click();
 
   // mods.yaml is currently fully commented out, so the Mod TraitSelect has no options.
   // Exercise the modArrayField (ToolArrayField) wrapper via the default ArrayField's native

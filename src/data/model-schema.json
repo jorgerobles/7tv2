@@ -1,49 +1,66 @@
 {
   "definitions": {},
-  "id": "http://crooked-dice.co.uk/model.json",
-  
+  "$id": "http://crooked-dice.co.uk/model.json",
   "properties": {
-    "__custom":{
-      "title":"Custom",
-      "id": "/properties/__custom",
-      "type":"object",
-      "properties":{
-        "genres":{
-          "id": "/properties/__custom/genres",
-           "title":"Custom Genres",
-           "type": "array",
-           "items": {
-              "id": "/properties/__custom/genres/items",
-              "title": "Custom Icon",
-              "type": "string"
-           }
+    "__custom": {
+      "title": "Custom",
+      "$id": "/properties/__custom",
+      "type": "object",
+      "properties": {
+        "genres": {
+          "$id": "/properties/__custom/genres",
+          "title": "Custom Genres",
+          "type": "array",
+          "items": {
+            "$id": "/properties/__custom/genres/items",
+            "title": "Custom Icon",
+            "type": "string"
+          }
         },
         "tint": {
-          "title":"Card tint",
-          "id": "/properties/__custom/tint",
+          "title": "Card tint",
+          "$id": "/properties/__custom/tint",
           "type": "integer",
           "minimum": 0,
           "maximum": 360,
-          "description":"Change card hue"
+          "description": "Change card hue"
+        },
+        "activeGenres": {
+          "$id": "/properties/__custom/activeGenres",
+          "title": "Active custom genres",
+          "type": "array",
+          "items": {
+            "$id": "/properties/__custom/activeGenres/items",
+            "title": "Custom Icon",
+            "type": "string"
+          }
         }
       }
-    
     },
-    "__theme":{
-      "title":"Theme",
-      "id": "/properties/__theme",
-      "type":"string",
-      "enum":["core","apocalypse","pulp","fantasy","eighties"]
+    "__theme": {
+      "title": "Theme",
+      "$id": "/properties/__theme",
+      "type": "string",
+      "enum": [
+        "core",
+        "apocalypse",
+        "pulp",
+        "fantasy",
+        "eighties"
+      ]
     },
     "genres": {
-      "title":"Genre/s",
+      "title": "Genre/s",
       "description": "The genre of each model determines if it can join your cast or not. Models from a Programme Guide will have their cast’s symbol here instead.",
-      "id": "/properties/genres",
+      "$id": "/properties/genres",
       "type": "array",
       "items": {
-        "id": "/properties/genres/items",
+        "$id": "/properties/genres/items",
         "title": "Genre",
-        "type": ["object","string"],
+        "type": [
+          "object",
+          "string"
+        ],
         "enumNames": [
           "Civilian",
           "Crime",
@@ -66,34 +83,109 @@
           "Sci-Fi"
         ],
         "enum": [
-          {"name": "Civilian","category":"core", "chr": "A"},
-          {"name": "Crime","category":"core", "chr": "B"},
-          {"name": "Law & Order","category":"core", "chr": "D"},
-          {"name": "Military","category":"core", "chr": "E"},
-          {"name": "Secret","category":"core", "chr": "F"},
-          {"name": "Science","category":"core", "chr": "G"},
-          {"name": "Unknown","category":"core", "chr": "J"},
-          {"name": "Epic","category":"fantasy", "chr": "A"},
-          {"name": "Folktale","category":"fantasy", "chr": "B"},
-          {"name": "Historical","category":"fantasy", "chr": "C"},
-          {"name": "Mythic","category":"fantasy", "chr": "E"},
-          {"name": "Pen & Paper","category":"fantasy", "chr": "F"},
-          {"name": "Sword & Sorcery","category":"fantasy", "chr": "I"},
-          {"name": "Action","category":"eighties", "chr": "A"},
-          {"name": "Adventure","category":"eighties", "chr": "B"},
-          {"name": "Fantasy","category":"eighties", "chr": "C"},
-          {"name": "Historical","category":"eighties", "chr": "D"},
-          {"name": "Horror","category":"eighties", "chr": "E"},
-          {"name": "Sci-Fi","category":"eighties", "chr": "F"}
+          {
+            "name": "Civilian",
+            "category": "core",
+            "chr": "A"
+          },
+          {
+            "name": "Crime",
+            "category": "core",
+            "chr": "B"
+          },
+          {
+            "name": "Law & Order",
+            "category": "core",
+            "chr": "D"
+          },
+          {
+            "name": "Military",
+            "category": "core",
+            "chr": "E"
+          },
+          {
+            "name": "Secret",
+            "category": "core",
+            "chr": "F"
+          },
+          {
+            "name": "Science",
+            "category": "core",
+            "chr": "G"
+          },
+          {
+            "name": "Unknown",
+            "category": "core",
+            "chr": "J"
+          },
+          {
+            "name": "Epic",
+            "category": "fantasy",
+            "chr": "A"
+          },
+          {
+            "name": "Folktale",
+            "category": "fantasy",
+            "chr": "B"
+          },
+          {
+            "name": "Historical",
+            "category": "fantasy",
+            "chr": "C"
+          },
+          {
+            "name": "Mythic",
+            "category": "fantasy",
+            "chr": "E"
+          },
+          {
+            "name": "Pen & Paper",
+            "category": "fantasy",
+            "chr": "F"
+          },
+          {
+            "name": "Sword & Sorcery",
+            "category": "fantasy",
+            "chr": "I"
+          },
+          {
+            "name": "Action",
+            "category": "eighties",
+            "chr": "A"
+          },
+          {
+            "name": "Adventure",
+            "category": "eighties",
+            "chr": "B"
+          },
+          {
+            "name": "Fantasy",
+            "category": "eighties",
+            "chr": "C"
+          },
+          {
+            "name": "Historical",
+            "category": "eighties",
+            "chr": "D"
+          },
+          {
+            "name": "Horror",
+            "category": "eighties",
+            "chr": "E"
+          },
+          {
+            "name": "Sci-Fi",
+            "category": "eighties",
+            "chr": "F"
+          }
         ]
       },
       "uniqueItems": true
     },
-    
     "health": {
       "default": 1,
       "description": "From 1 and up. Stars normally have 3, Co-Stars 2 and Extras 1. When a model’s Health is reduced to 0 it is removed from play.",
-      "id": "/properties/health",
+      "$id": "/properties/health",
       "maximum": 5,
       "minimum": 1,
       "title": "Health",
@@ -101,35 +193,35 @@
     },
     "name": {
       "description": "The name of the model",
-      "id": "/properties/name",
+      "$id": "/properties/name",
       "title": "Name",
       "type": "string"
     },
     "notes": {
       "default": "",
       "description": "Some notes about the model",
-      "id": "/properties/notes",
+      "$id": "/properties/notes",
       "title": "Notes",
       "type": "string"
     },
     "photo": {
       "description": "Image depicting model",
-      "id": "/properties/photo",
+      "$id": "/properties/photo",
       "title": "Picture",
       "type": "string",
       "format": "data-url"
     },
     "profile": {
-      "default":"",
+      "default": "",
       "description": "Reference to the base profile",
-      "id": "/properties/profile",
+      "$id": "/properties/profile",
       "title": "Profile",
       "type": "string"
     },
     "ratings": {
       "default": "0",
       "description": "A number which represents the effectiveness and value of the model in the game.",
-      "id": "/properties/ratings",
+      "$id": "/properties/ratings",
       "title": "Ratings",
       "type": "string"
     },
@@ -142,35 +234,35 @@
         "Neutral",
         "Villain"
       ],
-      "id": "/properties/role",
+      "$id": "/properties/role",
       "title": "Role",
       "type": "string"
     },
     "special_effects": {
       "title": "Special Effects",
       "description": "These allow the model to do all kinds of useful things during a game. Each special effect listed here is fully explained on the back of the card.",
-      "id": "/properties/special_effects",
+      "$id": "/properties/special_effects",
       "items": {
-        "id": "/properties/special_effects/items",
+        "$id": "/properties/special_effects/items",
         "properties": {
           "cost": {
             "default": 0,
             "description": "Cost in Plot Points",
-            "id": "/properties/star_quality/items/properties/cost",
+            "$id": "/properties/star_quality/items/properties/cost",
             "title": "Cost",
             "type": "integer"
           },
           "description": {
             "default": "",
             "description": "SFX explained",
-            "id": "/properties/special_effects/items/properties/description",
+            "$id": "/properties/special_effects/items/properties/description",
             "title": "Description",
             "type": "string"
           },
           "name": {
             "default": "",
             "description": "Name of the SFX",
-            "id": "/properties/special_effects/items/properties/name",
+            "$id": "/properties/special_effects/items/properties/name",
             "title": "Name",
             "type": "string"
           }
@@ -180,30 +272,30 @@
       "type": "array"
     },
     "star_quality": {
-      "id": "/properties/star_quality",
-      "title" : "Star Quality",
-      "description":"Each Star and Co-Star profile lists a star quality. A model can use its star quality up to once per turn, before or after any action it performs, as a free action. To use a star quality, a player must immediately pay the listed plot point (aka ✪) cost (see page 10), as given on the star quality entry.",
+      "$id": "/properties/star_quality",
+      "title": "Star Quality",
+      "description": "Each Star and Co-Star profile lists a star quality. A model can use its star quality up to once per turn, before or after any action it performs, as a free action. To use a star quality, a player must immediately pay the listed plot point (aka ✪) cost (see page 10), as given on the star quality entry.",
       "items": {
-        "id": "/properties/star_quality/items",
+        "$id": "/properties/star_quality/items",
         "properties": {
           "cost": {
             "default": 1,
             "description": "Cost in Plot Points",
-            "id": "/properties/star_quality/items/properties/cost",
+            "$id": "/properties/star_quality/items/properties/cost",
             "title": "Cost",
             "type": "integer"
           },
           "description": {
             "default": "",
             "description": "Star Quality description",
-            "id": "/properties/star_quality/items/properties/description",
+            "$id": "/properties/star_quality/items/properties/description",
             "title": "Description",
-            "type":"string"
+            "type": "string"
           },
           "name": {
             "default": "",
             "description": "Star Quality short name",
-            "id": "/properties/star_quality/items/properties/name",
+            "$id": "/properties/star_quality/items/properties/name",
             "title": "Name",
             "type": "string"
           }
@@ -214,14 +306,14 @@
     },
     "stats": {
       "description": "The overall model attributes",
-      "title":"Statistics",
+      "title": "Statistics",
       "additionalProperties": false,
-      "id": "/properties/stats",
+      "$id": "/properties/stats",
       "properties": {
         "body": {
           "default": 0,
           "description": "The physical strength of a model. High Body equals better Fight attacks.",
-          "id": "/properties/stats/properties/body",
+          "$id": "/properties/stats/properties/body",
           "title": "Body",
           "type": "integer",
           "maximum": 6,
@@ -231,14 +323,14 @@
           "default": 0,
           "maximum": 10,
           "description": "A combination of agility, size and natural toughness.",
-          "id": "/properties/stats/properties/defence",
+          "$id": "/properties/stats/properties/defence",
           "title": "Defence",
           "type": "integer"
         },
         "fight": {
           "default": 0,
           "description": "How good the model is at making attacks at close range (e.g. a punch).",
-          "id": "/properties/stats/properties/fight",
+          "$id": "/properties/stats/properties/fight",
           "title": "Fight",
           "type": "integer",
           "maximum": 6,
@@ -247,7 +339,7 @@
         "mind": {
           "default": 0,
           "description": "An explanation about the purpose of this instance.",
-          "id": "/properties/stats/properties/mind",
+          "$id": "/properties/stats/properties/mind",
           "title": "Mind",
           "type": "integer",
           "maximum": 6,
@@ -256,7 +348,7 @@
         "shoot": {
           "default": 0,
           "description": "How good the model is at making ranged attacks (e.g. with a pistol).",
-          "id": "/properties/stats/properties/shoot",
+          "$id": "/properties/stats/properties/shoot",
           "title": "Shoot",
           "type": "integer",
           "maximum": 6,
@@ -265,7 +357,7 @@
         "spirit": {
           "default": 0,
           "description": "A model’s courage, staying power and leadership abilities.",
-          "id": "/properties/stats/properties/spirit",
+          "$id": "/properties/stats/properties/spirit",
           "title": "Spirit",
           "type": "integer",
           "maximum": 6,
@@ -291,21 +383,21 @@
         "Co-Star",
         "Extra"
       ],
-      "id": "/properties/type",
+      "$id": "/properties/type",
       "title": "Type",
       "type": "string"
     },
     "weapons": {
-      "title":"Weapons",
-      "id": "/properties/weapons",
-      "description":"Most models have at least one attack. This section details:",
+      "title": "Weapons",
+      "$id": "/properties/weapons",
+      "description": "Most models have at least one attack. This section details:",
       "items": {
-        "id": "/properties/weapons/items",
+        "$id": "/properties/weapons/items",
         "properties": {
           "type": {
             "default": "",
             "description": "There will be one of two symbols here, depending on whether the attack is a fight attack (fist symbol) or shoot attack (target symbol).",
-            "id": "/properties/weapons/items/properties/attack",
+            "$id": "/properties/weapons/items/properties/attack",
             "title": "Type",
             "type": "string",
             "enum": [
@@ -318,28 +410,28 @@
           "attack": {
             "default": "",
             "description": "The name of the attack (or weapon).",
-            "id": "/properties/weapons/items/properties/attack",
+            "$id": "/properties/weapons/items/properties/attack",
             "title": "Attack",
             "type": "string"
           },
           "effects": {
             "default": "",
             "description": "Any special rules the weapon may have.",
-            "id": "/properties/weapons/items/properties/effects",
+            "$id": "/properties/weapons/items/properties/effects",
             "title": "Effects",
-            "type":"string"
+            "type": "string"
           },
           "range": {
             "default": 0,
             "description": "The maximum range in inches you can make an attack with this weapon, measured from the attacker to the target model.",
-            "id": "/properties/weapons/items/properties/range",
+            "$id": "/properties/weapons/items/properties/range",
             "title": "Range",
             "type": "integer"
           },
           "strike": {
             "default": 0,
             "description": "The number you add to your dice roll when you make an attack. The higher the better.",
-            "id": "/properties/weapons/items/properties/strike",
+            "$id": "/properties/weapons/items/properties/strike",
             "title": "Strike",
             "type": "integer"
           }
@@ -348,9 +440,7 @@
       },
       "type": "array"
     },
-    "customization":{
-
-    }
+    "customization": {}
   },
   "required": [
     "ratings",
@@ -360,5 +450,5 @@
     "type"
   ],
   "type": "object",
-  "additionalProperties":true
+  "additionalProperties": true
 }

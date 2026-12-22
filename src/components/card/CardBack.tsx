@@ -30,14 +30,19 @@ const Title = ({ name = "", alignment = "", type = "" }: { name?: string | null;
   return <div className="title"><strong>{name}</strong> <i className={(_type || '').toLowerCase()} /> <span>{alignment} {_type}</span></div>;
 };
 
-const Tags = ({ values, additional = [] }: { values: (string | { category: string; chr: string })[]; additional?: { src: string }[] }) => {
+type CustomGenre = string | { src?: string };
+
+const Tags = ({ values, additional = [] }: { values: (string | { category: string; chr: string })[]; additional?: CustomGenre[] }) => {
   return <div className="tags">
     {values.filter(i => i).map((v, i) => {
       if (typeof v == 'string')
         return <i key={i} className={"icon-genre-core-" + v.toLowerCase()}></i>;
       return <i key={i} className={`font-7tv2-${v.category}`}>{v.chr}</i>;
     })}
-    {(additional || []).filter(i => i).map((v, i) => <img key={i + values.length} src={v.src} alt="" />)}
+    {(additional || []).filter(i => i).map((v, i) => {
+      const src = typeof v === 'string' ? v : v?.src;
+      return src ? <img key={i + values.length} src={src} alt="" /> : null;
+    })}
   </div>;
 };
 
@@ -122,12 +127,12 @@ function renderUnit(character: Character, card: string, theme: string) {
   const { name, role, type = "", notes = "", models = [], description = "", photo, __custom } = character;
   const __tint = __custom?.tint || 0;
   const tags = character.genres || [];
-  const __genres = __custom?.genres || null;
+  const __genres = __custom?.activeGenres || __custom?.genres || null;
   return <div className="cellophan"><div className={buildCardClassName({ theme, cardType: card, side: 'back' })}>
     <div className="background" style={{ filter: `hue-rotate(${__tint}deg)` }}></div>
     <div className="foreground">
       <Title name={name} alignment={T(role)} type={type} />
-      <Tags values={tags} additional={(__genres as unknown as { src: string }[]) || undefined} />
+      <Tags values={tags} additional={(__genres as unknown as CustomGenre[]) || undefined} />
       <div className="content">
         <Description text={description} />
         {models?.map((m, i) => <dl className="model" key={i}><dt>{m.qty}</dt><dd>{m.model}</dd></dl>)}

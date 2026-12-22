@@ -1,6 +1,6 @@
 {
     "definitions": {},
-    "id": "http://crooked-dice.co.uk/gadget.json",
+    "$id": "http://crooked-dice.co.uk/gadget.json",
     "type": "object",
     "required": [
       "name",
@@ -67,28 +67,28 @@
       "profile": {
         "default":"",
         "description": "Reference to the base profile",
-        "id": "/properties/profile",
+        "$id": "/properties/profile",
         "title": "Profile",
         "type": "string"
       },
       "__custom":{
         "title":"Custom",
-        "id": "/properties/__custom",
+        "$id": "/properties/__custom",
         "type":"object",
         "properties":{
           "genres":{
-            "id": "/properties/__custom/genres",
+            "$id": "/properties/__custom/genres",
              "title":"Custom Genres",
              "type": "array",
              "items": {
-                "id": "/properties/__custom/genres/items",
+                "$id": "/properties/__custom/genres/items",
                 "title": "Custom Icon",
                 "type": "string"
              }
           },
           "tint": {
             "title":"Card tint",
-            "id": "/properties/__custom/tint",
+            "$id": "/properties/__custom/tint",
             "type": "integer",
             "minimum": 0,
             "maximum": 360,

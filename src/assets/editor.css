@@ -1,35 +1,38 @@
-
-
 .characterEditor { height: 100%; overflow: auto}
-.characterEditor .field-description {
-    font-size: smaller; color: #666; margin-left: 1em; 
-}
 
-.characterEditor .array-item { display:flex; background: rgba(0,0,0, 0.05); margin: 1%; padding: 1%}
-.characterEditor .array-item textarea {background-color: rgba(255,255,255,0.5) !important; padding: 1%; border-top: 1px solid rgba(0,0,0, 0.1); margin-top: 1%; }
-.characterEditor .pictureWidget img {width:300px}
-
-.characterEditor fieldset .form-group {display:flex}
-
-.characterEditor fieldset .form-group .field-integer >* {flex-grow: 1}
-.characterEditor fieldset .form-group .field-integer p,
-.characterEditor fieldset .form-group .field-integer input  {width: 30%}
+.characterEditor .pictureWidget img { max-width: 100%; max-height: 220px; width: auto; }
 
 .profileSelector .panel-body {padding:0 !important}
 .profileSelector .listing { overflow: auto; height:400px; }
 .profileSelector .listing .miniCard {margin: 5px}
-.profileSelector .listing .miniCard+.miniCard {border-top: 1px solid #eee}
+.profileSelector .listing .miniCard+.miniCard {border-top: 1px solid var(--border)}
 .profileSelector .listing .miniCard dd {font-size: smaller}
 .profileSelector .listing .miniCard.selected { background: #C1DFEA}
 
 .editorToolBar .dropdown ,
 .editorToolBar .dropdown > button { width:100% !important}
 
-.ReactCrop {background-color: transparent; background-image: url(images/trans_10.png); border: 10px solid White;
-    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px; min-height: 200px;
-    transform: rotate(1deg); margin: 1em}
+.ReactCrop { background-color: transparent; display: inline-block; position: relative; max-width: 100%; }
 
 
 .iconCheckboxes {width: 100%}
 .iconCheckboxes strong {text-transform: capitalize}
 .iconCheckboxes i {font-size: 2em}
+
+/* Genres widget: tiles on the left, full image editor on the right when the field is wide enough.
+   Narrow fields (the default 300px sidebar) float the editor beside the widget instead of stacking
+   it under the tiles. */
+.genresWidget__layout { display: flex; flex-direction: column; gap: 0.75rem; }
+.genresWidget__tiles { min-width: 0; }
+.genresWidget__layout--split { flex-direction: row; align-items: flex-start; }
+.genresWidget__layout--split .genresWidget__tiles { flex: 1 1 0; min-width: 0; }
+.genresWidget__layout--split .genresWidget__editor { flex: 0 0 15rem; width: 15rem; }
+.genresWidget__editor--floating {
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
+}

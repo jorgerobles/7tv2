@@ -77,14 +77,19 @@ const Title = ({ name = "", alignment = "", type = "" }: { name?: string; alignm
   return <div className="title"><strong>{name}</strong> <i className={(_type || '').toLowerCase()} /> <span>{alignment} {_type}</span></div>;
 };
 
-const Tags = ({ values, additional = [] }: { values: (string | { category: string; chr: string })[]; additional?: { src: string }[] }) => {
+type CustomGenre = string | { src?: string };
+
+const Tags = ({ values, additional = [] }: { values: (string | { category: string; chr: string })[]; additional?: CustomGenre[] }) => {
   return <div className="tags">
     {values.filter(i => i).map((v, i) => {
       if (typeof v == 'string')
         return <i key={i} className={"icon-genre-core-" + v.toLowerCase()}></i>;
       return <i key={i} className={`font-7tv2-${v.category}`}>{v.chr}</i>;
     })}
-    {(additional || []).filter(i => i).map((v, i) => <img key={i + values.length} src={v.src} alt="" />)}
+    {(additional || []).filter(i => i).map((v, i) => {
+      const src = typeof v === 'string' ? v : v?.src;
+      return src ? <img key={i + values.length} src={src} alt="" /> : null;
+    })}
   </div>;
 };
 
@@ -109,7 +114,7 @@ export function CardFront({ character }: { character: Character }) {
 function renderVehicle(character: Character, card: string, theme: string) {
   const { health = 0, ratings = 0, name, type, photo, description = "", weapons = [], __custom } = character;
   const __tint = __custom?.tint || 0;
-  const __genres = __custom?.genres || null;
+  const __genres = __custom?.activeGenres || __custom?.genres || null;
   const tags = character.genres || [];
   const sfx = character.special_effects || [];
   const { capacity = 0, armour = 0, defence = 0 } = character.stats || {};
@@ -126,7 +131,7 @@ function renderVehicle(character: Character, card: string, theme: string) {
       </div>
       <Ratings value={String(ratings)} />
       <CheckRibbon stat={health} className="health" />
-      <Tags values={tags} additional={__genres as unknown as { src: string }[] | undefined} />
+      <Tags values={tags} additional={__genres as unknown as CustomGenre[] | undefined} />
     </div>
   </div></div>;
 }
@@ -134,7 +139,7 @@ function renderVehicle(character: Character, card: string, theme: string) {
 function renderVehicleLarge(character: Character, card: string, theme: string) {
   const { health = 0, name, photo, description = "", weapons = [], __custom, ratings, type } = character;
   const __tint = __custom?.tint || 0;
-  const __genres = __custom?.genres || null;
+  const __genres = __custom?.activeGenres || __custom?.genres || null;
   const tags = character.genres || [];
   const sfx = character.special_effects || [];
   const { move = 0, defence = 0, armour = 0, capacity = 0 } = character.stats || {};
@@ -172,7 +177,7 @@ function renderModel(character: Character, card: string, theme: string) {
   const qlty = character.star_quality;
   const sfx = character.special_effects;
   const tags = character.genres || [];
-  const __genres = __custom?.genres || null;
+  const __genres = __custom?.activeGenres || __custom?.genres || null;
 
   return <div className="cellophan"><div className={buildCardClassName({ theme, cardType: card, side: 'front', role, type: typeof type === 'string' ? type : type ? Object.keys(type)[0] : undefined })}>
     <div className="background" style={{ filter: `hue-rotate(${__tint}deg)` }}></div>
@@ -188,7 +193,7 @@ function renderModel(character: Character, card: string, theme: string) {
       <Weapons items={weapons || []} />
       <Ratings value={ratings || ''} />
       <CheckRibbon stat={health} className="health" />
-      <Tags values={tags} additional={__genres as unknown as { src: string }[] | undefined} />
+      <Tags values={tags} additional={__genres as unknown as CustomGenre[] | undefined} />
     </div>
   </div></div>;
 }

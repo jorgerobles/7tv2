@@ -51,10 +51,27 @@ declare module 'string-template' {
 
 declare module 'react-image-crop' {
   import { ComponentType } from 'react';
+  interface Crop {
+    unit?: '%' | 'px';
+    aspect?: number;
+    x?: number;
+    y?: number;
+    width?: number;
+    height?: number;
+  }
+  interface PixelCrop {
+    unit?: '%' | 'px';
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+  }
   interface ReactCropProps {
     src: string;
-    crop?: { aspect?: number };
-    onChange?: (crop: { aspect?: number }, pixelCrop: { x: number; y: number; width: number; height: number }) => void;
+    crop?: Crop;
+    /** v3 passes `(crop, pixelCrop)`; `pixelCrop` omits size until the drag completes. */
+    onChange?: (crop: Crop, pixelCrop: PixelCrop) => void;
+    onComplete?: (crop: Crop, pixelCrop: PixelCrop) => void;
   }
   const ReactCrop: ComponentType<ReactCropProps>;
   export default ReactCrop;
@@ -63,18 +80,4 @@ declare module 'react-image-crop' {
 declare module 'slug' {
   function slug(input: string, opts?: { replacement?: string }): string;
   export default slug;
-}
-
-declare module '@andrewray/react-split-pane' {
-  import { ComponentType, ReactNode } from 'react';
-  interface SplitPaneProps {
-    split?: 'vertical' | 'horizontal';
-    minSize?: number;
-    defaultSize?: number;
-    maxSize?: number;
-    onChange?: (size: number) => void;
-    children?: ReactNode;
-  }
-  const SplitPane: ComponentType<SplitPaneProps>;
-  export default SplitPane;
 }

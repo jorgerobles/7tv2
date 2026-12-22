@@ -1,6 +1,12 @@
 import { useState, useEffect, useCallback } from 'react';
-import { Accordion, Badge, Button, Form, InputGroup } from 'react-bootstrap';
 import Yaml from 'js-yaml';
+import { Plus } from 'lucide-react';
+
+import { cn } from '@/lib/utils';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 import { Marked } from './Ui';
 import { getProperty } from 'dot-prop';
@@ -84,30 +90,57 @@ function TraitSelect({ placeholder = "Select item to add", loader, widget, group
     widget.onChange([...formData, value], widget.fieldPathId.path);
   }, [value, widget]);
 
+  const options = useCallback(() => {
+    if (loading) return [];
+    return Object.entries(data).filter(groupFilter || (() => true)).flatMap(([group, item]) =>
+      Object.entries(item as Record<string, unknown>).filter(traitFilter || (() => true)).map(([label, traitValue]) => {
+        const parsed = parseTrait(label, traitValue);
+        return { group, label, value: JSON.stringify(parsed), text: `${(parsed.category as string) || ''} - ${label}` };
+      }),
+    );
+  }, [data, loading, groupFilter, traitFilter]);
+
+  const entries = options();
+  const groups = Array.from(new Set(entries.map((entry) => entry.group)));
+
   return (
-    <Form.Group>
-      <InputGroup>
-        <Form.Select
-          defaultValue=""
-          onChange={(e: React.ChangeEvent<HTMLSelectElement>) => { setValue(JSON.parse(e.target.value)); }}
-        >
-          <option>{placeholder}</option>
-          {!loading && Object.entries(data).filter(groupFilter || (() => true)).map((entry, i) => {
-            const [group, item] = entry;
-            return (
-              <optgroup key={i} label={group}>
-                {Object.entries(item as Record<string, unknown>).filter(traitFilter || (() => true)).map((sfx_entry, j) => {
-                  const [label, traitValue] = sfx_entry;
-                  const parsed = parseTrait(label, traitValue);
-                  return <option key={j} value={JSON.stringify(parsed)}>{(parsed.category as string) || ''} - {label}</option>;
-                })}
-              </optgroup>
-            );
-          })}
-        </Form.Select>
-        <Button variant="success" onClick={handleClick}><i className="bi bi-plus-lg" /> Add</Button>
-      </InputGroup>
-    </Form.Group>
+    <div className="flex items-center gap-1.5" data-testid="trait-select">
+      <Select
+        value={value ? JSON.stringify(value) : undefined}
+        onValueChange={(next) => setValue(JSON.parse(next) as Record<string, unknown>)}
+        disabled={loading || entries.length === 0}
+      >
+        <SelectTrigger className="min-w-0 flex-1" aria-label={placeholder}>
+          <SelectValue placeholder={placeholder} />
+        </SelectTrigger>
+        <SelectContent>
+          {groups.map((group) => (
+            <div key={group}>
+              <div className="px-2 py-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{group}</div>
+              {entries
+                .filter((entry) => entry.group === group)
+                .map((entry) => (
+                  <SelectItem key={entry.value} value={entry.value}>
+                    {entry.text}
+                  </SelectItem>
+                ))}
+            </div>
+          ))}
+        </SelectContent>
+      </Select>
+      <Button
+        type="button"
+        size="sm"
+        variant="secondary"
+        className="shrink-0 gap-1"
+        onClick={handleClick}
+        aria-label={`Add preset: ${placeholder}`}
+        title={`Add preset: ${placeholder}`}
+      >
+        <Plus aria-hidden="true" className="size-4" />
+        Add preset
+      </Button>
+    </div>
   );
 }
 
@@ -177,22 +210,24 @@ export function ProfileSelector() {
 
   return (
     <div className="profileSelector">
-      <h4>Select a character or Create new</h4>
-      <Accordion>
-        {Object.entries(casting).map((entry, i) => {
-          const [key, chr] = entry;
+      <h4 className="text-sm font-semibold tracking-tight">Select a character or Create new</h4>
+      <Accordion type="single" collapsible className="w-full">
+        {Object.entries(casting).map((entry) => {
+          // Groups come from the cast file names (`Core_Heroic_Extras`): drop path/extension and
+          // show them as words, never the raw data path.
+          const [rawKey, chr] = entry;
+          const key = rawKey.replace(/^.*\//, '').replace(/\.ya?ml$/i, '').replace(/_/g, ' ');
           return (
-            <Accordion.Item eventKey={String(i)} key={i}>
-              <Accordion.Header>{key}</Accordion.Header>
-              <Accordion.Body>
-                <div className="listing">
-                  {Object.entries(chr).map((item, j) => {
-                    const [name, char] = item;
-                    return <MiniCard character={item} key={j} onClick={() => fromTemplate(char)} />;
-                  })}
+            <AccordionItem key={rawKey} value={rawKey} className="rounded-md border border-border bg-muted/30 px-2">
+              <AccordionTrigger className="py-2 text-sm font-medium">{key}</AccordionTrigger>
+              <AccordionContent>
+                <div className="listing flex flex-col gap-1">
+                  {Object.entries(chr).map((item, j) => (
+                    <MiniCard character={item} key={j} onClick={() => fromTemplate(item[1])} />
+                  ))}
                 </div>
-              </Accordion.Body>
-            </Accordion.Item>
+              </AccordionContent>
+            </AccordionItem>
           );
         })}
       </Accordion>
@@ -205,8 +240,19 @@ export function MiniCard({ character, onClick }: { character: [string, Character
   return (
     <dl className="miniCard">
       <dt>
-        {item.name} {item.ratings ? `(${item.ratings})` : ''} {item.__card ? '' : <Badge bg="warning">Incomplete</Badge>}
-        <Button variant="primary" size="sm" onClick={onClick} aria-label={`Add ${item.name}`} title={`Add ${item.name}`}><i className="bi bi-plus-lg" /></Button>
+        {item.name} {item.ratings ? `(${item.ratings})` : ''}{' '}
+        {item.__card ? null : <Badge variant="outline" className="text-amber-700">Incomplete</Badge>}
+        <Button
+          type="button"
+          size="icon"
+          variant="secondary"
+          className="ml-1 size-6"
+          onClick={onClick}
+          aria-label={`Add ${item.name}`}
+          title={`Add ${item.name}`}
+        >
+          <Plus aria-hidden="true" />
+        </Button>
       </dt>
       <dd><Marked md={item.description as string} /></dd>
     </dl>

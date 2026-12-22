@@ -1,5 +1,5 @@
 {
-    "ui:options":  {
+    "ui:options": {
         "expandable": false,
         "grid": {
             "name": 6,
@@ -7,7 +7,11 @@
             "role": 6,
             "type": 6,
             "health": 6,
-            "ratings": 6
+            "ratings": 6,
+            "genres": 12,
+            "__custom": 6,
+            "__theme": 6,
+            "__custom.tint": 6
         }
     },
     "ui:order": [
@@ -23,88 +27,137 @@
         "health",
         "ratings",
         "genres",
-        "notes",
-        "__custom",
         "__theme",
+        "__custom.tint",
+        "notes",
         "*"
     ],
     "__custom": {
-        "tint":{
-            "ui:widget":"range"
+        "ui:options": {
+            "flatten": true
         },
-        "genres":{
-            "items":{
-                "ui:widget": "pictureWidget"
-            }
+        "tint": {
+            "ui:widget": "tintWidget",
+            "ui:title": "Card tint"
         }
     },
     "__theme": {
-        "ui:widget":"select"
+        "ui:widget": "select",
+        "ui:options": {
+            "newRow": true
+        }
     },
-
     "genres": {
-        "ui:widget": "iconCheckboxes"
+        "ui:widget": "genresWidget"
     },
-    "photo":{
+    "photo": {
         "ui:widget": "pictureWidget"
     },
-    "notes":{
+    "notes": {
         "ui:widget": "toolTextareaWidget",
         "ui:options": {
             "rows": 15,
-            "textTools":{
-                "ToolInsertText":["✪","🅟","❶","🅕","🅢"]
+            "textTools": {
+                "ToolInsertText": [
+                    "✪",
+                    "🅟",
+                    "❶",
+                    "🅕",
+                    "🅢"
+                ]
             }
         }
     },
-    "special_effects":{
-        "ui:field":"sfxArrayField",
-        "items":{
-            "ui:order":["name","cost","description"],
-            "ui:field":"collapseObjectField",
-            "ui:options":{
-                "template":"{name} ({cost})"
+    "special_effects": {
+        "ui:field": "sfxArrayField",
+        "items": {
+            "ui:order": [
+                "name",
+                "cost",
+                "description"
+            ],
+            "ui:field": "collapseObjectField",
+            "ui:options": {
+                "template": "{name} ({cost})"
             },
             "description": {
                 "ui:widget": "toolTextareaWidget",
                 "ui:options": {
                     "rows": 15,
-                    "textTools":{
-                        "ToolInsertText":["✪","🅟","❶","🅕","🅢"]
+                    "textTools": {
+                        "ToolInsertText": [
+                            "✪",
+                            "🅟",
+                            "❶",
+                            "🅕",
+                            "🅢"
+                        ]
                     }
                 }
             }
         }
     },
-    "star_quality":{
-        "ui:field":"sqArrayField",
-        "items":{
-            "ui:order":["name","cost","description"],
-            "ui:field":"collapseObjectField",
-            "ui:options":{
-                "template":"{name} ({cost})"
+    "star_quality": {
+        "ui:field": "sqArrayField",
+        "items": {
+            "ui:order": [
+                "name",
+                "cost",
+                "description"
+            ],
+            "ui:field": "collapseObjectField",
+            "ui:options": {
+                "template": "{name} ({cost})"
             },
             "description": {
                 "ui:widget": "toolTextareaWidget",
                 "ui:options": {
                     "rows": 15,
-                    "textTools":{
-                        "ToolInsertText":["✪","🅟","❶","🅕","🅢"]
+                    "textTools": {
+                        "ToolInsertText": [
+                            "✪",
+                            "🅟",
+                            "❶",
+                            "🅕",
+                            "🅢"
+                        ]
                     }
                 }
             }
         }
     },
-    "weapons":{
-        "items":{
-            "ui:order":["type","attack","range","strike","effects"]
+    "weapons": {
+        "ui:field": "weaponsWidget",
+        "items": {
+            "ui:order": [
+                "type",
+                "attack",
+                "range",
+                "strike",
+                "effects"
+            ]
         }
     },
-    "stats":{
-            "ui:order":["fight","shoot","defence","mind","body","spirit"]
+    "stats": {
+        "ui:field": "statsWidget",
+        "ui:order": [
+            "fight",
+            "shoot",
+            "defence",
+            "mind",
+            "body",
+            "spirit"
+        ]
     },
-    "additionalProperties":{
-        "ui:widget":"hidden"
+    "health": {
+        "ui:widget": "compactScalarWidget",
+        "ui:label": false
+    },
+    "ratings": {
+        "ui:widget": "compactScalarWidget",
+        "ui:label": false
+    },
+    "additionalProperties": {
+        "ui:widget": "hidden"
     }
-
 }

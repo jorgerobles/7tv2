@@ -1,12 +1,16 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
 import path from 'path';
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), tailwindcss()],
   base: '/',
   resolve: {
     mainFields: ['module', 'main'],
+    // One React instance across the pre-bundled deps: Radix components (Slider, Select, …) otherwise
+    // get a second `react` copy inside their own optimize chunk and crash with "Invalid hook call".
+    dedupe: ['react', 'react-dom', 'react/jsx-runtime'],
     alias: {
       '@': path.resolve(__dirname, 'src'),
       'worker_threads': path.resolve(__dirname, 'src/__stubs__/worker_threads.ts'),
@@ -62,7 +66,7 @@ export default defineConfig({
     include: ['src/**/*.test.{ts,tsx,js,jsx}'],
     server: {
       deps: {
-        inline: ['lodash', '@imgly/background-removal'],
+        inline: ['lodash'],
       },
     },
   },

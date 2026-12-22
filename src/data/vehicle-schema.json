@@ -1,32 +1,32 @@
 {
     "definitions": {},
-    "id": "http://crooked-dice.co.uk/vehicle.json",
+    "$id": "http://crooked-dice.co.uk/vehicle.json",
     
     "properties": {
       "__theme":{
         "title":"Theme",
-        "id": "/properties/__theme",
+        "$id": "/properties/__theme",
         "type":"string",
         "enum":["core","apocalypse","pulp","fantasy","eighties"]
       },
       "__custom":{
         "title":"Custom",
-        "id": "/properties/__custom",
+        "$id": "/properties/__custom",
         "type":"object",
         "properties":{
           "genres":{
-            "id": "/properties/__custom/genres",
+            "$id": "/properties/__custom/genres",
              "title":"Custom Genres",
              "type": "array",
              "items": {
-                "id": "/properties/__custom/genres/items",
+                "$id": "/properties/__custom/genres/items",
                 "title": "Custom Icon",
                 "type": "string"
              }
           },
           "tint": {
             "title":"Card tint",
-            "id": "/properties/__custom/tint",
+            "$id": "/properties/__custom/tint",
             "type": "integer",
             "minimum": 0,
             "maximum": 360,
@@ -37,10 +37,10 @@
       "genres": {
         "title":"Genre/s",
         "description": "The genre of each model determines if it can join your cast or not. Models from a Programme Guide will have their cast’s symbol here instead.",
-        "id": "/properties/genres",
+        "$id": "/properties/genres",
         "type": "array",
         "items": {
-          "id": "/properties/genres/items",
+          "$id": "/properties/genres/items",
           "title": "Genre",
           "type": "string",
           "enum": [
@@ -59,7 +59,7 @@
       "health": {
         "default": 1,
         "description": "From 1 and up. Stars normally have 3, Co-Stars 2 and Extras 1. When a model’s Health is reduced to 0 it is removed from play.",
-        "id": "/properties/health",
+        "$id": "/properties/health",
         "maximum": 5,
         "minimum": 1,
         "title": "Health",
@@ -67,27 +67,27 @@
       },
       "name": {
         "description": "The name of the model",
-        "id": "/properties/name",
+        "$id": "/properties/name",
         "title": "Name",
         "type": "string"
       },
       "notes": {
         "default": "",
         "description": "Some notes about the model",
-        "id": "/properties/notes",
+        "$id": "/properties/notes",
         "title": "Notes",
         "type": "string"
       },
       "description": {
         "default": "",
         "description": "Some description about the model",
-        "id": "/properties/description",
+        "$id": "/properties/description",
         "title": "Description",
         "type": "string"
       },
       "photo": {
         "description": "Image depicting model",
-        "id": "/properties/photo",
+        "$id": "/properties/photo",
         "title": "Picture",
         "type": "string",
         "format": "data-url"
@@ -95,28 +95,28 @@
       "profile": {
         "default":"",
         "description": "Reference to the base profile",
-        "id": "/properties/profile",
+        "$id": "/properties/profile",
         "title": "Profile",
         "type": "string"
       },
       "ratings": {
         "default": "0",
         "description": "A number which represents the effectiveness and value of the model in the game.",
-        "id": "/properties/ratings",
+        "$id": "/properties/ratings",
         "title": "Ratings",
         "type": "string"
       },
       "weapons": {
         "title":"Weapons",
-        "id": "/properties/weapons",
+        "$id": "/properties/weapons",
         "description":"Most models have at least one attack. This section details:",
         "items": {
-          "id": "/properties/weapons/items",
+          "$id": "/properties/weapons/items",
           "properties": {
             "type": {
               "default": "",
               "description": "There will be one of two symbols here, depending on whether the attack is a fight attack (fist symbol) or shoot attack (target symbol).",
-              "id": "/properties/weapons/items/properties/attack",
+              "$id": "/properties/weapons/items/properties/attack",
               "title": "Type",
               "type": "string",
               "enum": [
@@ -128,28 +128,28 @@
             "attack": {
               "default": "",
               "description": "The name of the attack (or weapon).",
-              "id": "/properties/weapons/items/properties/attack",
+              "$id": "/properties/weapons/items/properties/attack",
               "title": "Attack",
               "type": "string"
             },
             "effects": {
               "default": "",
               "description": "Any special rules the weapon may have.",
-              "id": "/properties/weapons/items/properties/effects",
+              "$id": "/properties/weapons/items/properties/effects",
               "title": "Effects",
               "type":"string"
             },
             "range": {
               "default": 0,
               "description": "The maximum range in inches you can make an attack with this weapon, measured from the attacker to the target model.",
-              "id": "/properties/weapons/items/properties/range",
+              "$id": "/properties/weapons/items/properties/range",
               "title": "Range",
               "type": "integer"
             },
             "strike": {
               "default": 0,
               "description": "The number you add to your dice roll when you make an attack. The higher the better.",
-              "id": "/properties/weapons/items/properties/strike",
+              "$id": "/properties/weapons/items/properties/strike",
               "title": "Strike",
               "type": "integer"
             }
@@ -161,28 +161,28 @@
       "special_effects": {
         "title": "Special Effects",
         "description": "These allow the model to do all kinds of useful things during a game. Each special effect listed here is fully explained on the back of the card.",
-        "id": "/properties/special_effects",
+        "$id": "/properties/special_effects",
         "items": {
-          "id": "/properties/special_effects/items",
+          "$id": "/properties/special_effects/items",
           "properties": {
             "cost": {
               "default": 0, 
               "description": "Cost in Plot Points", 
-              "id": "/properties/star_quality/items/properties/cost", 
+              "$id": "/properties/star_quality/items/properties/cost", 
               "title": "Cost", 
               "type": "integer"
             }, 
             "description": {
               "default": "",
               "description": "SFX explained",
-              "id": "/properties/special_effects/items/properties/description",
+              "$id": "/properties/special_effects/items/properties/description",
               "title": "Description",
               "type": "string"
             },
             "name": {
               "default": "",
               "description": "Name of the SFX",
-              "id": "/properties/special_effects/items/properties/name",
+              "$id": "/properties/special_effects/items/properties/name",
               "title": "Name",
               "type": "string"
             }
@@ -198,12 +198,12 @@
         "description": "The overall model attributes",
         "title":"Statistics",
         "additionalProperties": false,
-        "id": "/properties/stats",
+        "$id": "/properties/stats",
         "properties": {
           "capacity": {
             "default": 1,
             "description": "The maximum number of small and medium based models which can be transported with the vehicle when it makes its movement. Large models count as two medium models. Massive models cannot be transported in vehicles.",
-            "id": "/properties/stats/properties/capacity",
+            "$id": "/properties/stats/properties/capacity",
             "title": "Capacity",
             "type": "integer",
             "minimum": 1 
@@ -212,14 +212,14 @@
             "default": 0,
             "maximum": 10,
             "description": "A combination of handling, size and natural toughness.",
-            "id": "/properties/stats/properties/defence",
+            "$id": "/properties/stats/properties/defence",
             "title": "Defence",
             "type": "integer"
           },
           "armour": {
             "default": 0,
             "description": "The chance that the natural structure of the vehicle can absorb a strike, negating the effects.",
-            "id": "/properties/stats/properties/armour",
+            "$id": "/properties/stats/properties/armour",
             "title": "Armour",
             "type": "integer",
             "minimum": 0 
@@ -238,7 +238,7 @@
         "enum": [
           "Vehicle"
         ],
-        "id": "/properties/type",
+        "$id": "/properties/type",
         "title": "Type",
         "type": "string"
       }

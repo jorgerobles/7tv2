@@ -1,26 +1,26 @@
 {
     "definitions": {},
-    "id": "http://crooked-dice.co.uk/unit.json",
+    "$id": "http://crooked-dice.co.uk/unit.json",
     
     "properties": {
       "__custom":{
         "title":"Custom",
-        "id": "/properties/__custom",
+        "$id": "/properties/__custom",
         "type":"object",
         "properties":{
           "genres":{
-            "id": "/properties/__custom/genres",
+            "$id": "/properties/__custom/genres",
              "title":"Custom Genres",
              "type": "array",
              "items": {
-                "id": "/properties/__custom/genres/items",
+                "$id": "/properties/__custom/genres/items",
                 "title": "Custom Icon",
                 "type": "string"
              }
           },
           "tint": {
             "title":"Card tint",
-            "id": "/properties/__custom/tint",
+            "$id": "/properties/__custom/tint",
             "type": "integer",
             "minimum": 0,
             "maximum": 360,
@@ -31,10 +31,10 @@
       "genres": {
         "title":"Genre/s",
         "description": "The genre of each model determines if it can join your cast or not. Models from a Programme Guide will have their cast’s symbol here instead.",
-        "id": "/properties/genres",
+        "$id": "/properties/genres",
         "type": "array",
         "items": {
-          "id": "/properties/genres/items",
+          "$id": "/properties/genres/items",
           "title": "Genre",
           "type": "string",
           "enum": [
@@ -51,27 +51,27 @@
       },
       "name": {
         "description": "The name of the model",
-        "id": "/properties/name",
+        "$id": "/properties/name",
         "title": "Name",
         "type": "string"
       },
       "description": {
         "default": "",
         "description": "Some description about the unit",
-        "id": "/properties/description",
+        "$id": "/properties/description",
         "title": "Description",
         "type": "string"
       },
       "notes": {
         "default": "",
         "description": "Some notes about the model",
-        "id": "/properties/notes",
+        "$id": "/properties/notes",
         "title": "Notes",
         "type": "string"
       },
       "photo": {
         "description": "Image depicting model",
-        "id": "/properties/photo",
+        "$id": "/properties/photo",
         "title": "Picture",
         "type": "string",
         "format": "data-url"
@@ -79,7 +79,7 @@
       "profile": {
         "default":"",
         "description": "Reference to the base profile",
-        "id": "/properties/profile",
+        "$id": "/properties/profile",
         "title": "Profile",
         "type": "string"
       },
@@ -92,7 +92,7 @@
           "Neutral",
           "Villain"
         ],
-        "id": "/properties/role",
+        "$id": "/properties/role",
         "title": "Role",
         "type": "string"
       },
@@ -102,28 +102,28 @@
         "enum": [
           "Unit"
         ],
-        "id": "/properties/type",
+        "$id": "/properties/type",
         "title": "Type",
         "type": "string"
       },
       "models": {
         "title":"Models",
-        "id": "/properties/models",
+        "$id": "/properties/models",
         "description":"Unit composition",
         "items": {
-          "id": "/properties/models/items",
+          "$id": "/properties/models/items",
           "properties": {
             "qty": {
               "default": "",
               "description": "Quantity",
-              "id": "/properties/models/items/properties/qty",
+              "$id": "/properties/models/items/properties/qty",
               "title": "Qty",
               "type": "string"
             },
             "model": {
               "default": "",
               "description": "Model name",
-              "id": "/properties/models/items/properties/effects",
+              "$id": "/properties/models/items/properties/effects",
               "title": "Models",
               "type":"string"
             }
